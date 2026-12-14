@@ -317,12 +317,59 @@
             </button>
           </div>
 
-          <!-- Local Audio Playback Bar for Recorded Recitation -->
-          <div id="recorded-recitation-box" class="hidden bg-stone-50 dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-bold text-emerald-700 dark:text-emerald-300">
-              <i class="fa-solid fa-headphones ml-1"></i> تسجيل تلاوتك جاهز للاستماع والمراجعة:
-            </span>
-            <audio id="recorded-recitation-audio" controls class="h-8 max-w-full"></audio>
+          <!-- Offline Voice Recording Mode & Saved Recordings Manager -->
+          <div class="bg-stone-50 dark:bg-slate-800/60 border border-stone-200 dark:border-slate-700 rounded-2xl p-3.5 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div>
+                <label for="voice-rec-save-mode" class="block font-bold mb-1 text-slate-600 dark:text-slate-300">حالة حفظ التسجيل الصوتي (أوفلاين):</label>
+                <select id="voice-rec-save-mode" class="w-full rounded-xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-700 px-3 py-2 font-bold">
+                  <option value="nosave" selected>بدون حفظ (استماع مؤقت للتسميع فقط)</option>
+                  <option value="save">حفظ في السجل المحلي (مع خيارات الحذف)</option>
+                </select>
+              </div>
+              <div>
+                <label for="voice-rec-label" class="block font-bold mb-1 text-slate-600 dark:text-slate-300">اسم التسميع (اختياري عند الحفظ):</label>
+                <input type="text" id="voice-rec-label" placeholder="مثال: تسميع سورة الفاتحة..." class="w-full rounded-xl bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-700 px-3 py-2 font-semibold" />
+              </div>
+            </div>
+
+            <!-- Temporary (Unsaved) Playback Bar -->
+            <div id="recorded-recitation-box" class="hidden bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                <i class="fa-solid fa-headphones ml-1"></i> تسجيل مؤقت (غير محفوظ في السجل):
+              </span>
+              <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-end">
+                <audio id="recorded-recitation-audio" controls class="h-8 max-w-full"></audio>
+                <button id="clear-temp-recording-btn" type="button" title="إغلاق وحذف الصوت المؤقت" class="px-2.5 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 text-xs font-bold border border-rose-200 dark:border-rose-800">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Saved Recordings List -->
+            <div class="pt-2 border-t border-stone-200/80 dark:border-slate-700/80 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                  <i class="fa-solid fa-folder-music text-amber-500"></i>
+                  التسجيلات الصوتية المحفوظة (<span id="saved-voice-count">0</span>):
+                </span>
+                <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                  <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-700 font-bold cursor-pointer">
+                    <input type="checkbox" id="select-all-voice-recs" class="accent-emerald-600" />
+                    <span>تحديد الكل</span>
+                  </label>
+                  <button id="delete-selected-voice-recs" type="button" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold transition">
+                    حذف المحدد
+                  </button>
+                  <button id="delete-all-voice-recs" type="button" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-extrabold transition">
+                    حذف الكل
+                  </button>
+                </div>
+              </div>
+              <div id="saved-voice-recs-list" class="space-y-2 max-h-64 overflow-y-auto">
+                <p class="text-[11px] text-slate-400 text-center py-2">لا توجد تسجيلات صوتية محفوظة حالياً.</p>
+              </div>
+            </div>
           </div>
 
           <p id="speech-status" class="text-xs text-emerald-700 dark:text-emerald-400 font-semibold hidden"></p>
@@ -473,7 +520,7 @@
             </label>
           </div>
           <p class="text-[11px] text-slate-600 dark:text-slate-400">
-            يعمل التنبيه عند فتح التطبيق أو بقاء الصفحة نشطة، ويصدر نغمة أذان/تنبيه مدمجة تعمل دون إنترنت إضافة إلى إشعار داخل التطبيق وإشعار المتصفح عند السماح به.
+            يعمل التنبيه عند فتح التطبيق أو بقاء الصفحة نشطة، ويُشغّل صوت الأذان تلقائياً عند قرب الأذان وعند دخول الوقت حتى بدون إنترنت (ويمكنك أيضاً إضافة ملف <strong>adhan.mp3</strong> بجانب <strong>index.html</strong> لتشغيل تسجيل صوتي بشري مخصص).
           </p>
         </div>
       </div>
@@ -528,8 +575,11 @@
           <button data-adhkar-cat="prayer" type="button" class="adhkar-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">
             بعد الصلاة
           </button>
+          <button data-adhkar-cat="travel" type="button" class="adhkar-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">
+            أدعية السفر
+          </button>
           <button data-adhkar-cat="duas" type="button" class="adhkar-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">
-            أدعية واستغفار
+            أدعية معروفة واستغفار
           </button>
         </div>
 
@@ -711,6 +761,7 @@
 
   <!-- Hidden HTML5 Audio Element -->
   <audio id="quran-audio-element" preload="none"></audio>
+  <audio id="adhan-audio-element" preload="auto"></audio>
 
   <script>
     /**
@@ -877,12 +928,68 @@
         text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى",
         repeat: 3,
         note: "دعاء نبوي جامع للخير والصلاح"
+      },
+      {
+        id: "t1",
+        category: "travel",
+        categoryLabel: "أدعية السفر",
+        text: "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ، اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ",
+        repeat: 1,
+        note: "دعاء السفر والركوب المأثور عن النبي ﷺ (وإذا رجع زاد: آيبون تائبون عابدون لربنا حامدون)"
+      },
+      {
+        id: "t2",
+        category: "travel",
+        categoryLabel: "أدعية السفر",
+        text: "أَسْتَوْدِعُ اللَّهَ دِينَكُمْ وَأَمَانَتَكُمْ وَخَوَاتِيمَ أَعْمَالِكُمْ",
+        repeat: 1,
+        note: "دعاء توديع المسافر لأهله أو وداع المقيم للمسافر"
+      },
+      {
+        id: "t3",
+        category: "travel",
+        categoryLabel: "أدعية السفر",
+        text: "اللَّهُمَّ رَبَّ السَّمَاوَاتِ السَّبْعِ وَمَا أَظْلَلْنَ، وَرَبَّ الْأَرَضِينَ السَّبْعِ وَمَا أَقْلَلْنَ، وَرَبَّ الشَّيَاطِينِ وَمَا أَضْلَلْنَ، وَرَبَّ الرِّيَاحِ وَمَا ذَرَيْنَ، أَسْأَلُكَ خَيْرَ هَذِهِ الْقَرْيَةِ وَخَيْرَ أَهْلِهَا وَخَيْرَ مَا فِيهَا، وَأَعُوذُ بِكَ مِنْ شَرِّهَا وَشَرِّ أَهْلِهَا وَشَرِّ مَا فِيهَا",
+        repeat: 1,
+        note: "يُقال عند دخول قرية أو مدينة أو بلد جديد"
+      },
+      {
+        id: "d4",
+        category: "duas",
+        categoryLabel: "أدعية معروفة",
+        text: "بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+        repeat: 1,
+        note: "دعاء الخروج من المنزل"
+      },
+      {
+        id: "d5",
+        category: "duas",
+        categoryLabel: "أدعية معروفة",
+        text: "بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى رَبِّنَا تَوَكَّلْنَا",
+        repeat: 1,
+        note: "دعاء دخول المنزل"
+      },
+      {
+        id: "d6",
+        category: "duas",
+        categoryLabel: "أدعية معروفة",
+        text: "اللَّهُمَّ رَحْمَتَكَ أَرْجُو فَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ، وَأَصْلِحْ لِي شَأْنِي كُلَّهُ، لَا إِلَهَ إِلَّا أَنْتَ",
+        repeat: 3,
+        note: "دعاء الكرب وتيسير الأمور"
+      },
+      {
+        id: "d7",
+        category: "duas",
+        categoryLabel: "أدعية معروفة",
+        text: "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ",
+        repeat: 3,
+        note: "من الأدعية المأثورة عند الشدة والهم"
       }
     ];
 
     // -------------------- 3. INDEXEDDB OFFLINE STORAGE MANAGER --------------------
     const DB_NAME = 'NoorQuranOfflineDB';
-    const DB_VERSION = 1;
+    const DB_VERSION = 2;
     let dbInstance = null;
 
     function initIndexedDB() {
@@ -899,6 +1006,9 @@
           }
           if (!db.objectStoreNames.contains('surah_audios')) {
             db.createObjectStore('surah_audios', { keyPath: 'id' });
+          }
+          if (!db.objectStoreNames.contains('voice_recitations')) {
+            db.createObjectStore('voice_recitations', { keyPath: 'id', autoIncrement: true });
           }
         };
         request.onsuccess = (event) => {
@@ -1492,6 +1602,96 @@
       btn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
     }
 
+    async function saveVoiceRecitationOffline(title, blob) {
+      if (!dbInstance) await initIndexedDB();
+      if (!dbInstance) return false;
+      return new Promise((resolve) => {
+        const tx = dbInstance.transaction(['voice_recitations'], 'readwrite');
+        tx.objectStore('voice_recitations').add({
+          title,
+          blob,
+          createdAt: new Date().toLocaleString('ar-YE')
+        });
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      });
+    }
+
+    async function getAllVoiceRecitationsOffline() {
+      if (!dbInstance) await initIndexedDB();
+      if (!dbInstance) return [];
+      return new Promise((resolve) => {
+        const tx = dbInstance.transaction(['voice_recitations'], 'readonly');
+        const req = tx.objectStore('voice_recitations').getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => resolve([]);
+      });
+    }
+
+    async function deleteVoiceRecitationById(id) {
+      if (!dbInstance) await initIndexedDB();
+      if (!dbInstance) return;
+      return new Promise((resolve) => {
+        const tx = dbInstance.transaction(['voice_recitations'], 'readwrite');
+        tx.objectStore('voice_recitations').delete(Number(id));
+        tx.oncomplete = () => resolve(true);
+      });
+    }
+
+    async function clearAllVoiceRecitationsOffline() {
+      if (!dbInstance) await initIndexedDB();
+      if (!dbInstance) return;
+      return new Promise((resolve) => {
+        const tx = dbInstance.transaction(['voice_recitations'], 'readwrite');
+        tx.objectStore('voice_recitations').clear();
+        tx.oncomplete = () => resolve(true);
+      });
+    }
+
+    async function renderSavedVoiceRecitations() {
+      const listContainer = document.getElementById('saved-voice-recs-list');
+      const countEl = document.getElementById('saved-voice-count');
+      const selectAllCb = document.getElementById('select-all-voice-recs');
+      if (!listContainer) return;
+
+      const items = await getAllVoiceRecitationsOffline();
+      if (countEl) countEl.textContent = items.length;
+      if (selectAllCb) selectAllCb.checked = false;
+
+      if (items.length === 0) {
+        listContainer.innerHTML = `<p class="text-[11px] text-slate-400 text-center py-2">لا توجد تسجيلات صوتية محفوظة حالياً.</p>`;
+        return;
+      }
+
+      listContainer.innerHTML = items.slice().reverse().map(item => {
+        const url = URL.createObjectURL(item.blob);
+        return `
+          <div class="bg-white dark:bg-slate-900 rounded-xl p-2.5 border border-stone-200 dark:border-slate-700 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label class="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-slate-100 cursor-pointer min-w-0">
+                <input type="checkbox" class="voice-rec-checkbox accent-emerald-600 shrink-0" value="${item.id}" />
+                <span class="truncate">${item.title}</span>
+              </label>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-[10px] text-slate-400 hidden sm:inline">${item.createdAt || ''}</span>
+                <button onclick="removeSingleVoiceRecitation(${item.id})" type="button" title="حذف هذا الصوت" class="px-2 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 text-rose-600 dark:text-rose-300 text-[11px] font-bold border border-rose-200 dark:border-rose-800 flex items-center gap-1">
+                  <i class="fa-solid fa-trash-can"></i>
+                  <span>حذف</span>
+                </button>
+              </div>
+            </div>
+            <audio controls src="${url}" class="w-full h-8"></audio>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function removeSingleVoiceRecitation(id) {
+      await deleteVoiceRecitationById(id);
+      await renderSavedVoiceRecitations();
+      showToast('تم حذف التسجيل الصوتي', 'info');
+    }
+
     async function toggleOfflineVoiceRecording() {
       const btn = document.getElementById('offline-voice-rec-btn');
       const icon = document.getElementById('offline-mic-icon');
@@ -1509,21 +1709,36 @@
           mediaRecorderInstance.ondataavailable = (e) => {
             if (e.data && e.data.size > 0) recordedChunks.push(e.data);
           };
-          mediaRecorderInstance.onstop = () => {
-            const blob = new Blob(recordedChunks, { type: 'audio/webm' });
-            const url = URL.createObjectURL(blob);
-            const audioPlayer = document.getElementById('recorded-recitation-audio');
-            audioPlayer.src = url;
-            document.getElementById('recorded-recitation-box').classList.remove('hidden');
+          mediaRecorderInstance.onstop = async () => {
+            const blob = new Blob(recordedChunks, { type: mediaRecorderInstance.mimeType || 'audio/webm' });
             stream.getTracks().forEach(t => t.stop());
-            showToast('تم حفظ تسجيل تلاوتك؛ استمع إليه ثم اكتب أو عدّل النص واضغط تصحيح التسميع.', 'success');
+
+            const saveMode = document.getElementById('voice-rec-save-mode').value;
+            if (saveMode === 'save') {
+              const surahSelect = document.getElementById('tasmee-surah-select');
+              const surahText = surahSelect && surahSelect.options[surahSelect.selectedIndex]
+                ? surahSelect.options[surahSelect.selectedIndex].text.split('(')[0].trim()
+                : 'تسميع';
+              const customLabel = document.getElementById('voice-rec-label').value.trim();
+              const title = customLabel || `${surahText} - ${new Date().toLocaleTimeString('ar-YE', { hour: '2-digit', minute: '2-digit' })}`;
+              await saveVoiceRecitationOffline(title, blob);
+              document.getElementById('voice-rec-label').value = '';
+              await renderSavedVoiceRecitations();
+              showToast('تم حفظ تسجيل التسميع في السجل المحلي (أوفلاين)', 'success');
+            } else {
+              const url = URL.createObjectURL(blob);
+              const audioPlayer = document.getElementById('recorded-recitation-audio');
+              audioPlayer.src = url;
+              document.getElementById('recorded-recitation-box').classList.remove('hidden');
+              showToast('التسجيل جاهز للاستماع المؤقت ولن يُحفظ في السجل.', 'success');
+            }
           };
           mediaRecorderInstance.start();
           isRecordingOfflineAudio = true;
           icon.className = 'fa-solid fa-stop';
           label.textContent = 'إيقاف التسجيل الصوتي';
           btn.classList.add('recording-pulse');
-          showToast('بدأ التسجيل الصوتي المحلي (يعمل بدون إنترنت)...', 'info');
+          showToast('بدأ التسجيل الصوتي بدون إنترنت...', 'info');
         } catch (err) {
           showToast('يرجى السماح بصلاحية الميكروفون لتسجيل تلاوتك.', 'error');
         }
@@ -1634,42 +1849,110 @@
       return d;
     }
 
-    function playSynthesizedAdhanChime() {
+    async function playRealAdhanSound() {
+      stopRealAdhanSound();
+      const adhanEl = document.getElementById('adhan-audio-element');
+      const online = isAppOnline();
+      if (adhanEl && online) {
+        const sources = [
+          './adhan.mp3',
+          'https://www.islamcan.com/audio/adhan/azan1.mp3',
+          'https://www.islamcan.com/audio/adhan/azan2.mp3'
+        ];
+        for (const src of sources) {
+          try {
+            adhanEl.src = src;
+            adhanEl.currentTime = 0;
+            await adhanEl.play();
+            return;
+          } catch (e) {
+            console.warn('Adhan source failed:', src, e);
+          }
+        }
+      } else if (adhanEl) {
+        // Try local ./adhan.mp3 first even when offline if present in repo/cache
+        try {
+          adhanEl.src = './adhan.mp3';
+          adhanEl.currentTime = 0;
+          await adhanEl.play();
+          return;
+        } catch (e) {}
+      }
+      playSynthesizedAdhanFallback();
+    }
+
+    function playSynthesizedAdhanFallback() {
       try {
-        stopSynthesizedAdhanChime();
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
         const ctx = new AudioCtx();
         state.adhanAudioCtx = ctx;
 
-        const notes = [392.00, 440.00, 523.25, 587.33, 523.25, 440.00, 392.00, 523.25];
+        // لحن أذان متكامل بمقام الحجاز مدمج برمجياً ويعمل أوفلاين بدون أي ملف خارجي
+        const melody = [
+          // الله أكبر الله أكبر
+          { f: 392.00, d: 0.55 }, { f: 440.00, d: 0.45 }, { f: 523.25, d: 0.85 }, { f: 587.33, d: 1.1 },
+          { f: 523.25, d: 0.50 }, { f: 440.00, d: 0.50 }, { f: 392.00, d: 1.1 },
+          // الله أكبر الله أكبر
+          { f: 392.00, d: 0.55 }, { f: 440.00, d: 0.45 }, { f: 523.25, d: 0.85 }, { f: 587.33, d: 1.1 },
+          { f: 523.25, d: 0.50 }, { f: 440.00, d: 0.50 }, { f: 392.00, d: 1.2 },
+          // أشهد أن لا إله إلا الله
+          { f: 440.00, d: 0.55 }, { f: 523.25, d: 0.65 }, { f: 587.33, d: 0.90 }, { f: 659.25, d: 1.0 },
+          { f: 587.33, d: 0.55 }, { f: 523.25, d: 0.65 }, { f: 440.00, d: 1.1 },
+          // حي على الصلاة
+          { f: 523.25, d: 0.55 }, { f: 587.33, d: 0.65 }, { f: 659.25, d: 0.95 }, { f: 587.33, d: 0.65 },
+          { f: 523.25, d: 1.1 },
+          // حي على الفلاح
+          { f: 523.25, d: 0.55 }, { f: 587.33, d: 0.65 }, { f: 659.25, d: 0.95 }, { f: 587.33, d: 0.65 },
+          { f: 523.25, d: 1.1 },
+          // الله أكبر الله أكبر - لا إله إلا الله
+          { f: 392.00, d: 0.55 }, { f: 523.25, d: 0.75 }, { f: 587.33, d: 1.0 },
+          { f: 523.25, d: 0.55 }, { f: 440.00, d: 0.65 }, { f: 392.00, d: 1.5 }
+        ];
+
         let offset = 0;
-        notes.forEach((freq) => {
-          const osc = ctx.createOscillator();
+        melody.forEach((p) => {
+          const osc1 = ctx.createOscillator();
+          const osc2 = ctx.createOscillator();
           const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, ctx.currentTime + offset);
+
+          osc1.type = 'triangle';
+          osc2.type = 'sine';
+          osc1.frequency.setValueAtTime(p.f, ctx.currentTime + offset);
+          osc2.frequency.setValueAtTime(p.f * 0.5, ctx.currentTime + offset);
 
           gain.gain.setValueAtTime(0.001, ctx.currentTime + offset);
-          gain.gain.exponentialRampToValueAtTime(0.16, ctx.currentTime + offset + 0.08);
-          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + offset + 0.75);
+          gain.gain.exponentialRampToValueAtTime(0.24, ctx.currentTime + offset + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + offset + p.d);
 
-          osc.connect(gain);
+          osc1.connect(gain);
+          osc2.connect(gain);
           gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + offset);
-          osc.stop(ctx.currentTime + offset + 0.8);
-          offset += 0.85;
+
+          osc1.start(ctx.currentTime + offset);
+          osc2.start(ctx.currentTime + offset);
+          osc1.stop(ctx.currentTime + offset + p.d + 0.05);
+          osc2.stop(ctx.currentTime + offset + p.d + 0.05);
+
+          offset += p.d + 0.12;
         });
 
         state.adhanStopTimeout = setTimeout(() => {
-          stopSynthesizedAdhanChime();
-        }, offset * 1000 + 200);
+          stopRealAdhanSound();
+        }, offset * 1000 + 250);
       } catch (e) {
-        console.warn('Synthesized adhan audio error:', e);
+        console.warn('Synthesized adhan fallback error:', e);
       }
     }
 
-    function stopSynthesizedAdhanChime() {
+    function stopRealAdhanSound() {
+      const adhanEl = document.getElementById('adhan-audio-element');
+      if (adhanEl) {
+        try {
+          adhanEl.pause();
+          adhanEl.currentTime = 0;
+        } catch (e) {}
+      }
       if (state.adhanStopTimeout) {
         clearTimeout(state.adhanStopTimeout);
         state.adhanStopTimeout = null;
@@ -1684,7 +1967,7 @@
       document.getElementById('adhan-alert-title').textContent = title;
       document.getElementById('adhan-alert-body').textContent = body;
       document.getElementById('adhan-alert-banner').classList.remove('hidden');
-      playSynthesizedAdhanChime();
+      playRealAdhanSound();
       showToast(`${title}: ${body}`, 'warning');
 
       if ('Notification' in window && Notification.permission === 'granted') {
@@ -2151,6 +2434,38 @@
 
       document.getElementById('offline-voice-rec-btn').addEventListener('click', toggleOfflineVoiceRecording);
 
+      document.getElementById('clear-temp-recording-btn').addEventListener('click', () => {
+        const audioPlayer = document.getElementById('recorded-recitation-audio');
+        audioPlayer.pause();
+        audioPlayer.src = '';
+        document.getElementById('recorded-recitation-box').classList.add('hidden');
+      });
+
+      document.getElementById('select-all-voice-recs').addEventListener('change', (e) => {
+        document.querySelectorAll('.voice-rec-checkbox').forEach(cb => {
+          cb.checked = e.target.checked;
+        });
+      });
+
+      document.getElementById('delete-selected-voice-recs').addEventListener('click', async () => {
+        const selected = Array.from(document.querySelectorAll('.voice-rec-checkbox:checked'));
+        if (selected.length === 0) {
+          showToast('حدد تسجيلاً واحداً على الأقل للحذف', 'warning');
+          return;
+        }
+        for (const cb of selected) {
+          await deleteVoiceRecitationById(cb.value);
+        }
+        await renderSavedVoiceRecitations();
+        showToast(`تم حذف ${selected.length} من التسجيلات المحددة`, 'info');
+      });
+
+      document.getElementById('delete-all-voice-recs').addEventListener('click', async () => {
+        await clearAllVoiceRecitationsOffline();
+        await renderSavedVoiceRecitations();
+        showToast('تم حذف جميع التسجيلات الصوتية المحفوظة', 'info');
+      });
+
       document.getElementById('clear-tasmee-btn').addEventListener('click', () => {
         document.getElementById('tasmee-user-input').value = '';
         document.getElementById('tasmee-result-card').classList.add('hidden');
@@ -2186,9 +2501,9 @@
         triggerAdhanAlertUI('اختبار صوت الأذان والتنبيه', 'هذا نموذج لصوت وتنبيه قرب الأذان وحلول وقت الصلاة');
       });
 
-      document.getElementById('stop-adhan-sound-btn').addEventListener('click', stopSynthesizedAdhanChime);
+      document.getElementById('stop-adhan-sound-btn').addEventListener('click', stopRealAdhanSound);
       document.getElementById('dismiss-adhan-banner-btn').addEventListener('click', () => {
-        stopSynthesizedAdhanChime();
+        stopRealAdhanSound();
         document.getElementById('adhan-alert-banner').classList.add('hidden');
       });
 
@@ -2256,6 +2571,7 @@
       updateTasbihUI();
       renderAdhkarList();
       await initIndexedDB();
+      await renderSavedVoiceRecitations();
       await loadSurahMetadata();
       await loadPrayerTimes('Ataq', 'Yemen');
     });
