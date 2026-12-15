@@ -52,7 +52,6 @@
     .selectable-text {
       user-select: text;
     }
-    /* Subtle Islamic geometric pattern header */
     .islamic-banner {
       background: linear-gradient(135deg, #065f46 0%, #047857 50%, #064e3b 100%);
       position: relative;
@@ -67,7 +66,6 @@
       background-size: 28px 28px;
       background-position: 0 0, 14px 14px;
     }
-    /* Custom scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -102,7 +100,7 @@
           <i class="fa-solid fa-mosque"></i>
         </div>
         <div>
-          <h4 id="adhan-alert-title" class="text-sm font-extrabold text-amber-300">تنبيه الأذان</h4>
+          <h4 id="adhan-alert-title" class="text-sm font-extrabold text-amber-300">حان وقت الأذان</h4>
           <p id="adhan-alert-body" class="text-xs text-emerald-100 mt-0.5">حان الآن موعد الصلاة</p>
         </div>
       </div>
@@ -140,13 +138,11 @@
       </div>
 
       <div class="flex items-center gap-2">
-        <!-- Offline Mode Simulation Toggle -->
         <button id="toggle-offline-sim" type="button" title="محاكاة وضع بدون إنترنت لاختبار المحتوى المحفوظ" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold border border-white/15 transition flex items-center gap-1.5">
           <i class="fa-solid fa-plane-up text-amber-300"></i>
           <span class="hidden sm:inline" id="sim-btn-label">وضع الأوفلاين</span>
         </button>
 
-        <!-- Dark Mode Toggle -->
         <button id="theme-toggle" type="button" aria-label="تبديل المظهر" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center border border-white/15 transition">
           <i id="theme-icon" class="fa-solid fa-moon text-amber-300"></i>
         </button>
@@ -159,7 +155,6 @@
 
     <!-- ==================== TAB 1: QURAN & OFFLINE AUDIO ==================== -->
     <section id="tab-quran" class="tab-section space-y-4">
-      <!-- Reciter & Filter Controls Card -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-sm border border-stone-200/80 dark:border-slate-800 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex-1">
@@ -184,7 +179,6 @@
           </div>
         </div>
 
-        <!-- Filter Tabs: All vs Offline Downloaded -->
         <div class="flex items-center justify-between pt-1 border-t border-stone-100 dark:border-slate-800">
           <div class="flex gap-2">
             <button data-filter="all" type="button" class="surah-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-sm transition">
@@ -199,7 +193,6 @@
         </div>
       </div>
 
-      <!-- Surah Reader View -->
       <div id="surah-reader-view" class="hidden bg-white dark:bg-slate-900 rounded-2xl shadow-md border border-emerald-200 dark:border-emerald-900/60 overflow-hidden">
         <div class="bg-emerald-50 dark:bg-emerald-950/60 px-4 py-3 border-b border-emerald-100 dark:border-emerald-900/50 flex flex-wrap items-center justify-between gap-2">
           <button id="back-to-surahs" type="button" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 text-emerald-700 dark:text-emerald-300 text-xs font-bold shadow-sm border border-emerald-200 dark:border-slate-700 flex items-center gap-1.5">
@@ -224,7 +217,6 @@
           </div>
         </div>
 
-        <!-- Font size controls -->
         <div class="px-4 py-2 bg-stone-50 dark:bg-slate-800/50 border-b border-stone-100 dark:border-slate-800 flex items-center justify-between text-xs">
           <span class="text-slate-500 dark:text-slate-400">حجم الخط القرآني:</span>
           <div class="flex items-center gap-2">
@@ -233,21 +225,15 @@
           </div>
         </div>
 
-        <!-- Bismillah & Verses Container -->
         <div class="p-5 sm:p-8 bg-[#fffdf7] dark:bg-slate-900/95">
           <div id="bismillah-banner" class="text-center font-quran text-2xl sm:text-3xl text-emerald-800 dark:text-emerald-300 mb-6 pb-3 border-b border-amber-200/60 dark:border-slate-800">
             بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
           </div>
-          <div id="verses-container" class="quran-text text-2xl sm:text-3xl text-justify text-slate-900 dark:text-slate-100 selectable-text">
-            <!-- Verses injected here -->
-          </div>
+          <div id="verses-container" class="quran-text text-2xl sm:text-3xl text-justify text-slate-900 dark:text-slate-100 selectable-text"></div>
         </div>
       </div>
 
-      <!-- Surahs Grid List -->
-      <div id="surahs-list-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <!-- Surah cards injected dynamically -->
-      </div>
+      <div id="surahs-list-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
     </section>
 
     <!-- ==================== TAB 2: SMART RECITATION & MISTAKE CHECKER ==================== -->
@@ -265,13 +251,10 @@
           </div>
         </div>
 
-        <!-- Surah & Verse Range Selector -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label for="tasmee-surah-select" class="block text-xs font-bold mb-1 text-slate-600 dark:text-slate-300">السورة المراد تسميعها:</label>
-            <select id="tasmee-surah-select" class="w-full rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 px-3 py-2 text-sm font-semibold">
-              <!-- Populated dynamically -->
-            </select>
+            <select id="tasmee-surah-select" class="w-full rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 px-3 py-2 text-sm font-semibold"></select>
           </div>
           <div>
             <label for="tasmee-from-ayah" class="block text-xs font-bold mb-1 text-slate-600 dark:text-slate-300">من الآية رقم:</label>
@@ -283,7 +266,6 @@
           </div>
         </div>
 
-        <!-- Reference Text Toggle -->
         <div class="bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-800/40 rounded-xl p-3">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-amber-900 dark:text-amber-300">
@@ -299,7 +281,6 @@
           </div>
         </div>
 
-        <!-- Voice Recording & Text Input Area -->
         <div class="space-y-3">
           <div class="flex flex-wrap items-center gap-2">
             <button id="start-voice-btn" type="button" class="flex-1 sm:flex-none px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 transition">
@@ -317,7 +298,6 @@
             </button>
           </div>
 
-          <!-- Offline Voice Recording Mode & Saved Recordings Manager -->
           <div class="bg-stone-50 dark:bg-slate-800/60 border border-stone-200 dark:border-slate-700 rounded-2xl p-3.5 space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
               <div>
@@ -333,7 +313,6 @@
               </div>
             </div>
 
-            <!-- Temporary (Unsaved) Playback Bar -->
             <div id="recorded-recitation-box" class="hidden bg-white dark:bg-slate-900 border border-emerald-200 dark:border-emerald-800 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs font-bold text-emerald-700 dark:text-emerald-300">
                 <i class="fa-solid fa-headphones ml-1"></i> تسجيل مؤقت (غير محفوظ في السجل):
@@ -346,7 +325,6 @@
               </div>
             </div>
 
-            <!-- Saved Recordings List -->
             <div class="pt-2 border-t border-stone-200/80 dark:border-slate-700/80 space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="text-xs font-extrabold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
@@ -388,7 +366,6 @@
         </div>
       </div>
 
-      <!-- Results & Mistakes Breakdown Card -->
       <div id="tasmee-result-card" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 shadow-md border border-emerald-200 dark:border-emerald-800 space-y-4">
         <div class="flex items-center justify-between border-b border-stone-100 dark:border-slate-800 pb-3">
           <div>
@@ -401,45 +378,41 @@
           </div>
         </div>
 
-        <!-- Legend -->
         <div class="flex flex-wrap gap-3 text-[11px] font-bold">
           <span class="flex items-center gap-1 text-emerald-700 dark:text-emerald-400"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> قراءة صحيحة</span>
           <span class="flex items-center gap-1 text-rose-600 dark:text-rose-400"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> خطأ في الكلمة (يظهر الصواب)</span>
           <span class="flex items-center gap-1 text-amber-600 dark:text-amber-400"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> كلمة منسية / ناقصة</span>
         </div>
 
-        <!-- Word-by-word Visual Comparison -->
-        <div id="tasmee-diff-output" class="p-4 rounded-2xl bg-stone-50 dark:bg-slate-800/70 leading-loose text-lg font-quran flex flex-wrap gap-2">
-          <!-- Colored word chips injected here -->
-        </div>
-
-        <!-- Mistakes Summary List -->
-        <div id="tasmee-mistakes-list" class="space-y-2 text-xs">
-          <!-- Specific error explanations injected here -->
-        </div>
+        <div id="tasmee-diff-output" class="p-4 rounded-2xl bg-stone-50 dark:bg-slate-800/70 leading-loose text-lg font-quran flex flex-wrap gap-2"></div>
+        <div id="tasmee-mistakes-list" class="space-y-2 text-xs"></div>
       </div>
     </section>
 
     <!-- ==================== TAB 3: PRAYER TIMES & ADHAN ALERTS ==================== -->
     <section id="tab-prayer" class="tab-section hidden space-y-4">
-      <!-- Location & Country Selector Card -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 shadow-sm border border-stone-200/80 dark:border-slate-800 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-lg font-extrabold text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
               <i class="fa-solid fa-mosque text-amber-500"></i>
-              مواقيت الصلاة وتنبيه قرب الأذان والأذان
+              مواقيت الصلاة والأذان والإقامة (.mp3 بدون إنترنت)
             </h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">حدد موقعك تلقائياً أو اختر دولتك ومدينتك مع تنبيه صوتي عند قرب الأذان وحلول وقت الصلاة</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">إشعار «حان وقت الأذان» وإشعار «لقد اقتربت الصلاة» مع تشغيل ملفات .mp3 المحفوظة محلياً بعد الفتح الأول</p>
           </div>
 
-          <button id="detect-location-btn" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm flex items-center gap-2 transition">
-            <i class="fa-solid fa-location-crosshairs"></i>
-            <span>تحديد موقعي تلقائياً</span>
-          </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="cache-mp3-offline-btn" type="button" class="px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold shadow-sm flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-download"></i>
+              <span>حفظ .mp3 أوفلاين</span>
+            </button>
+            <button id="detect-location-btn" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm flex items-center gap-2 transition">
+              <i class="fa-solid fa-location-crosshairs"></i>
+              <span>تحديد موقعي تلقائياً</span>
+            </button>
+          </div>
         </div>
 
-        <!-- Country & City Selection -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label for="prayer-country-select" class="block text-xs font-bold mb-1 text-slate-600 dark:text-slate-300">اختر الدولة:</label>
@@ -485,42 +458,62 @@
           </div>
         </div>
 
-        <!-- Pre-Adhan & Adhan Alert Settings -->
+        <!-- Pre-Adhan, Adhan & Iqama Alert Settings -->
         <div class="bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/50 rounded-2xl p-3.5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-extrabold text-emerald-900 dark:text-emerald-200 flex items-center gap-1.5">
               <i class="fa-solid fa-bell text-amber-500"></i>
-              إعدادات الأذان والتنبيه قبل الأذان:
+              إعدادات الأذان والإقامة والتنبيهات (.mp3):
             </span>
-            <button id="test-adhan-alert-btn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition flex items-center gap-1.5">
-              <i class="fa-solid fa-volume-high"></i>
-              <span>اختبار صوت الأذان</span>
-            </button>
+            <div class="flex items-center gap-1.5">
+              <button id="test-adhan-alert-btn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition flex items-center gap-1.5">
+                <i class="fa-solid fa-volume-high"></i>
+                <span>اختبار الأذان (.mp3)</span>
+              </button>
+              <button id="test-iqama-alert-btn" type="button" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition flex items-center gap-1.5">
+                <i class="fa-solid fa-bell-ring"></i>
+                <span>اختبار الإقامة (.mp3)</span>
+              </button>
+            </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-            <label class="flex items-center justify-between bg-white dark:bg-slate-900 px-3 py-2.5 rounded-xl border border-stone-200 dark:border-slate-800 cursor-pointer">
-              <span class="font-bold">تنبيه قرب الأذان</span>
-              <input id="pre-adhan-enabled" type="checkbox" checked class="w-4 h-4 accent-emerald-600" />
-            </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-stone-200 dark:border-slate-800">
+              <label for="pre-adhan-minutes" class="font-bold">تنبيه الأذان قبل الوقت:</label>
+              <select id="pre-adhan-minutes" class="bg-stone-100 dark:bg-slate-800 rounded-lg px-2 py-1 font-bold">
+                <option value="0" selected>في الوقت (0 د)</option>
+                <option value="5">قبل 5 دقائق</option>
+                <option value="10">قبل 10 دقائق</option>
+                <option value="15">قبل 15 دقيقة</option>
+              </select>
+            </div>
 
             <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-stone-200 dark:border-slate-800">
-              <label for="pre-adhan-minutes" class="font-bold">المدة قبل الأذان:</label>
-              <select id="pre-adhan-minutes" class="bg-stone-100 dark:bg-slate-800 rounded-lg px-2 py-1 font-bold">
-                <option value="5">5 دقائق</option>
-                <option value="10" selected>10 دقائق</option>
-                <option value="15">15 دقيقة</option>
+              <label for="iqama-after-minutes" class="font-bold">مدة الإقامة بعد الأذان:</label>
+              <select id="iqama-after-minutes" class="bg-stone-100 dark:bg-slate-800 rounded-lg px-2 py-1 font-bold">
+                <option value="10">10 دقائق</option>
+                <option value="15" selected>15 دقيقة</option>
                 <option value="20">20 دقيقة</option>
+                <option value="25">25 دقيقة</option>
+              </select>
+            </div>
+
+            <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-stone-200 dark:border-slate-800">
+              <label for="pre-iqama-minutes" class="font-bold">تنبيه قبل الإقامة:</label>
+              <select id="pre-iqama-minutes" class="bg-stone-100 dark:bg-slate-800 rounded-lg px-2 py-1 font-bold">
+                <option value="3">3 دقائق</option>
+                <option value="5" selected>5 دقائق</option>
+                <option value="10">10 دقائق</option>
               </select>
             </div>
 
             <label class="flex items-center justify-between bg-white dark:bg-slate-900 px-3 py-2.5 rounded-xl border border-stone-200 dark:border-slate-800 cursor-pointer">
-              <span class="font-bold">رفع الأذان عند الوقت</span>
+              <span class="font-bold">تفعيل الأذان والإقامة</span>
               <input id="adhan-at-time-enabled" type="checkbox" checked class="w-4 h-4 accent-emerald-600" />
             </label>
           </div>
-          <p class="text-[11px] text-slate-600 dark:text-slate-400">
-            يعمل التنبيه عند فتح التطبيق أو بقاء الصفحة نشطة، ويُشغّل صوت الأذان تلقائياً عند قرب الأذان وعند دخول الوقت حتى بدون إنترنت (ويمكنك أيضاً إضافة ملف <strong>adhan.mp3</strong> بجانب <strong>index.html</strong> لتشغيل تسجيل صوتي بشري مخصص).
+          <p id="mp3-offline-status" class="text-[11px] text-slate-600 dark:text-slate-400">
+            يُحفظ ملفا <strong>adhan.mp3</strong> و<strong>iqama.mp3</strong> من نفس مجلد الصفحة في التخزين المحلي عند أول فتح بالإنترنت ليعمل الصوت بدون إنترنت بدل الاحتياطي.
           </p>
         </div>
       </div>
@@ -542,10 +535,7 @@
         </div>
       </div>
 
-      <!-- 6 Prayer Time Cards -->
-      <div id="prayer-cards-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-        <!-- Injected dynamically -->
-      </div>
+      <div id="prayer-cards-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
     </section>
 
     <!-- ==================== TAB 4: ADHKAR & DUAS ==================== -->
@@ -561,41 +551,24 @@
           </p>
         </div>
 
-        <!-- Category Filter Chips & Search -->
         <div class="flex flex-wrap items-center gap-2">
-          <button data-adhkar-cat="all" type="button" class="adhkar-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-sm transition">
-            الكل
-          </button>
-          <button data-adhkar-cat="morning" type="button" class="adhkar-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">
-            أذكار الصباح
-          </button>
-          <button data-adhkar-cat="evening" type="button" class="adhkar-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">
-            أذكار المساء
-          </button>
-          <button data-adhkar-cat="prayer" type="button" class="adhkar-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">
-            بعد الصلاة
-          </button>
-          <button data-adhkar-cat="travel" type="button" class="adhkar-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">
-            أدعية السفر
-          </button>
-          <button data-adhkar-cat="duas" type="button" class="adhkar-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">
-            أدعية معروفة واستغفار
-          </button>
+          <button data-adhkar-cat="all" type="button" class="adhkar-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-sm transition">الكل</button>
+          <button data-adhkar-cat="morning" type="button" class="adhkar-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">أذكار الصباح</button>
+          <button data-adhkar-cat="evening" type="button" class="adhkar-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">أذكار المساء</button>
+          <button data-adhkar-cat="prayer" type="button" class="adhkar-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">بعد الصلاة</button>
+          <button data-adhkar-cat="travel" type="button" class="adhkar-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">أدعية السفر</button>
+          <button data-adhkar-cat="duas" type="button" class="adhkar-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-stone-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">أدعية معروفة واستغفار</button>
         </div>
 
         <input type="text" id="adhkar-search-input" placeholder="ابحث في الأذكار والأدعية..." class="w-full rounded-xl bg-stone-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
       </div>
 
-      <!-- Adhkar Cards List -->
-      <div id="adhkar-list-container" class="space-y-3">
-        <!-- Rendered dynamically -->
-      </div>
+      <div id="adhkar-list-container" class="space-y-3"></div>
     </section>
 
     <!-- ==================== TAB 5: ELECTRONIC TASBIH & ISTIGHFAR ==================== -->
     <section id="tab-tasbih" class="tab-section hidden space-y-4">
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border border-stone-200/80 dark:border-slate-800 space-y-5">
-        <!-- Header & Lifetime Total -->
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 dark:border-slate-800 pb-4">
           <div>
             <h2 class="text-lg font-extrabold text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
@@ -611,7 +584,6 @@
           </div>
         </div>
 
-        <!-- Dhikr Selector & Target -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="dhikr-select" class="block text-xs font-bold mb-1 text-slate-600 dark:text-slate-300">اختر الذكر أو صيغة الاستغفار:</label>
@@ -639,14 +611,12 @@
           </div>
         </div>
 
-        <!-- Active Dhikr Banner -->
         <div class="bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 rounded-2xl p-4 text-center">
           <p id="active-dhikr-display" class="font-quran text-2xl sm:text-3xl text-emerald-900 dark:text-emerald-200 font-bold">
             أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ
           </p>
         </div>
 
-        <!-- Main Tactile Tasbih Circle Button -->
         <div class="flex flex-col items-center justify-center py-3">
           <div class="relative flex items-center justify-center">
             <svg class="w-60 h-60 -rotate-90 transform" viewBox="0 0 220 220">
@@ -662,7 +632,6 @@
           </div>
         </div>
 
-        <!-- Tasbih Controls -->
         <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
           <button id="toggle-tasbih-sound" type="button" class="px-4 py-2 rounded-xl bg-stone-100 dark:bg-slate-800 text-xs font-bold flex items-center gap-2 border border-stone-200 dark:border-slate-700">
             <i id="tasbih-sound-icon" class="fa-solid fa-volume-high text-emerald-600"></i>
@@ -759,7 +728,7 @@
     </div>
   </nav>
 
-  <!-- Hidden HTML5 Audio Element -->
+  <!-- Hidden HTML5 Audio Elements -->
   <audio id="quran-audio-element" preload="none"></audio>
   <audio id="adhan-audio-element" preload="auto"></audio>
 
@@ -771,7 +740,6 @@
      * =========================================================================
      */
 
-    // -------------------- 1. FALLBACK OFFLINE SURAH METADATA & TEXTS --------------------
     const FALLBACK_SURAHS = [
       { number: 1, name: "سُورَةُ ٱلْفَاتِحَةِ", englishName: "Al-Faatiha", revelationType: "Meccan", numberOfAyahs: 7 },
       { number: 2, name: "سُورَةُ البَقَرَةِ", englishName: "Al-Baqara", revelationType: "Medinan", numberOfAyahs: 286 },
@@ -823,171 +791,33 @@
     };
 
     const RECITER_INFO = {
-      "ar.alafasy": {
-        name: "مشاري راشد العفاسي",
-        mp3QuranServer: "https://server8.mp3quran.net/afs/",
-        alquranEdition: "ar.alafasy"
-      },
-      "ar.abdulbasitmurattal": {
-        name: "عبد الباسط عبد الصمد (مرتل)",
-        mp3QuranServer: "https://server7.mp3quran.net/basit/",
-        alquranEdition: "ar.abdulbasitmurattal"
-      },
-      "ar.mahermuaiqly": {
-        name: "ماهر المعيقلي",
-        mp3QuranServer: "https://server12.mp3quran.net/maher/",
-        alquranEdition: "ar.mahermuaiqly"
-      },
-      "ar.husary": {
-        name: "محمود خليل الحصري",
-        mp3QuranServer: "https://server13.mp3quran.net/husr/",
-        alquranEdition: "ar.husary"
-      },
-      "ar.minshawi": {
-        name: "محمد صديق المنشاوي",
-        mp3QuranServer: "https://server10.mp3quran.net/minsh/",
-        alquranEdition: "ar.minshawi"
-      },
-      "ar.saoodshuraym": {
-        name: "سعود الشريم",
-        mp3QuranServer: "https://server7.mp3quran.net/shur/",
-        alquranEdition: "ar.saoodshuraym"
-      }
+      "ar.alafasy": { name: "مشاري راشد العفاسي", mp3QuranServer: "https://server8.mp3quran.net/afs/", alquranEdition: "ar.alafasy" },
+      "ar.abdulbasitmurattal": { name: "عبد الباسط عبد الصمد (مرتل)", mp3QuranServer: "https://server7.mp3quran.net/basit/", alquranEdition: "ar.abdulbasitmurattal" },
+      "ar.mahermuaiqly": { name: "ماهر المعيقلي", mp3QuranServer: "https://server12.mp3quran.net/maher/", alquranEdition: "ar.mahermuaiqly" },
+      "ar.husary": { name: "محمود خليل الحصري", mp3QuranServer: "https://server13.mp3quran.net/husr/", alquranEdition: "ar.husary" },
+      "ar.minshawi": { name: "محمد صديق المنشاوي", mp3QuranServer: "https://server10.mp3quran.net/minsh/", alquranEdition: "ar.minshawi" },
+      "ar.saoodshuraym": { name: "سعود الشريم", mp3QuranServer: "https://server7.mp3quran.net/shur/", alquranEdition: "ar.saoodshuraym" }
     };
 
-    // -------------------- 2. ADHKAR & DUAS DATA --------------------
     const ADHKAR_ITEMS = [
-      {
-        id: "m1",
-        category: "morning",
-        categoryLabel: "أذكار الصباح",
-        text: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
-        repeat: 1,
-        note: "تُقال في الصباح، وفي المساء يُقال: أمسينا وأمسى الملك لله..."
-      },
-      {
-        id: "m2",
-        category: "morning",
-        categoryLabel: "أذكار الصباح",
-        text: "سَيِّدُ الِاسْتِغْفَارِ: اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
-        repeat: 1,
-        note: "من قالها موقناً بها حين يمسي أو يصبح فمات دخل الجنة"
-      },
-      {
-        id: "e1",
-        category: "evening",
-        categoryLabel: "أذكار المساء",
-        text: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
-        repeat: 1,
-        note: "من أذكار المساء المأثورة"
-      },
-      {
-        id: "e2",
-        category: "evening",
-        categoryLabel: "أذكار المساء",
-        text: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
-        repeat: 3,
-        note: "ثلاث مرات صباحاً ومساءً"
-      },
-      {
-        id: "p1",
-        category: "prayer",
-        categoryLabel: "بعد الصلاة",
-        text: "أَسْتَغْفِرُ اللَّهَ (ثلاثاً) اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",
-        repeat: 1,
-        note: "يُقال عقب السلام من الصلاة المكتوبة"
-      },
-      {
-        id: "p2",
-        category: "prayer",
-        categoryLabel: "بعد الصلاة",
-        text: "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ، وَشُكْرِكَ، وَحُسْنِ عِبَادَتِكَ",
-        repeat: 1,
-        note: "وصية النبي ﷺ لمعاذ بن جبل رضي الله عنه دبر كل صلاة"
-      },
-      {
-        id: "d1",
-        category: "duas",
-        categoryLabel: "أدعية واستغفار",
-        text: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
-        repeat: 3,
-        note: "من أجمع الأدعية القرآنية"
-      },
-      {
-        id: "d2",
-        category: "duas",
-        categoryLabel: "أدعية واستغفار",
-        text: "لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",
-        repeat: 3,
-        note: "دعاء ذي النون عليه السلام في تفريج الكرب"
-      },
-      {
-        id: "d3",
-        category: "duas",
-        categoryLabel: "أدعية واستغفار",
-        text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى",
-        repeat: 3,
-        note: "دعاء نبوي جامع للخير والصلاح"
-      },
-      {
-        id: "t1",
-        category: "travel",
-        categoryLabel: "أدعية السفر",
-        text: "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ، اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ",
-        repeat: 1,
-        note: "دعاء السفر والركوب المأثور عن النبي ﷺ (وإذا رجع زاد: آيبون تائبون عابدون لربنا حامدون)"
-      },
-      {
-        id: "t2",
-        category: "travel",
-        categoryLabel: "أدعية السفر",
-        text: "أَسْتَوْدِعُ اللَّهَ دِينَكُمْ وَأَمَانَتَكُمْ وَخَوَاتِيمَ أَعْمَالِكُمْ",
-        repeat: 1,
-        note: "دعاء توديع المسافر لأهله أو وداع المقيم للمسافر"
-      },
-      {
-        id: "t3",
-        category: "travel",
-        categoryLabel: "أدعية السفر",
-        text: "اللَّهُمَّ رَبَّ السَّمَاوَاتِ السَّبْعِ وَمَا أَظْلَلْنَ، وَرَبَّ الْأَرَضِينَ السَّبْعِ وَمَا أَقْلَلْنَ، وَرَبَّ الشَّيَاطِينِ وَمَا أَضْلَلْنَ، وَرَبَّ الرِّيَاحِ وَمَا ذَرَيْنَ، أَسْأَلُكَ خَيْرَ هَذِهِ الْقَرْيَةِ وَخَيْرَ أَهْلِهَا وَخَيْرَ مَا فِيهَا، وَأَعُوذُ بِكَ مِنْ شَرِّهَا وَشَرِّ أَهْلِهَا وَشَرِّ مَا فِيهَا",
-        repeat: 1,
-        note: "يُقال عند دخول قرية أو مدينة أو بلد جديد"
-      },
-      {
-        id: "d4",
-        category: "duas",
-        categoryLabel: "أدعية معروفة",
-        text: "بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
-        repeat: 1,
-        note: "دعاء الخروج من المنزل"
-      },
-      {
-        id: "d5",
-        category: "duas",
-        categoryLabel: "أدعية معروفة",
-        text: "بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى رَبِّنَا تَوَكَّلْنَا",
-        repeat: 1,
-        note: "دعاء دخول المنزل"
-      },
-      {
-        id: "d6",
-        category: "duas",
-        categoryLabel: "أدعية معروفة",
-        text: "اللَّهُمَّ رَحْمَتَكَ أَرْجُو فَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ، وَأَصْلِحْ لِي شَأْنِي كُلَّهُ، لَا إِلَهَ إِلَّا أَنْتَ",
-        repeat: 3,
-        note: "دعاء الكرب وتيسير الأمور"
-      },
-      {
-        id: "d7",
-        category: "duas",
-        categoryLabel: "أدعية معروفة",
-        text: "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ",
-        repeat: 3,
-        note: "من الأدعية المأثورة عند الشدة والهم"
-      }
+      { id: "m1", category: "morning", categoryLabel: "أذكار الصباح", text: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ", repeat: 1, note: "تُقال في الصباح، وفي المساء يُقال: أمسينا وأمسى الملك لله..." },
+      { id: "m2", category: "morning", categoryLabel: "أذكار الصباح", text: "سَيِّدُ الِاسْتِغْفَارِ: اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ", repeat: 1, note: "من قالها موقناً بها حين يمسي أو يصبح فمات دخل الجنة" },
+      { id: "e1", category: "evening", categoryLabel: "أذكار المساء", text: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ", repeat: 1, note: "من أذكار المساء المأثورة" },
+      { id: "e2", category: "evening", categoryLabel: "أذكار المساء", text: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ", repeat: 3, note: "ثلاث مرات صباحاً ومساءً" },
+      { id: "p1", category: "prayer", categoryLabel: "بعد الصلاة", text: "أَسْتَغْفِرُ اللَّهَ (ثلاثاً) اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ", repeat: 1, note: "يُقال عقب السلام من الصلاة المكتوبة" },
+      { id: "p2", category: "prayer", categoryLabel: "بعد الصلاة", text: "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ، وَشُكْرِكَ، وَحُسْنِ عِبَادَتِكَ", repeat: 1, note: "وصية النبي ﷺ لمعاذ بن جبل رضي الله عنه دبر كل صلاة" },
+      { id: "d1", category: "duas", categoryLabel: "أدعية واستغفار", text: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", repeat: 3, note: "من أجمع الأدعية القرآنية" },
+      { id: "d2", category: "duas", categoryLabel: "أدعية واستغفار", text: "لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ", repeat: 3, note: "دعاء ذي النون عليه السلام في تفريج الكرب" },
+      { id: "d3", category: "duas", categoryLabel: "أدعية واستغفار", text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى", repeat: 3, note: "دعاء نبوي جامع للخير والصلاح" },
+      { id: "t1", category: "travel", categoryLabel: "أدعية السفر", text: "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ، اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ", repeat: 1, note: "دعاء السفر والركوب المأثور عن النبي ﷺ" },
+      { id: "t2", category: "travel", categoryLabel: "أدعية السفر", text: "أَسْتَوْدِعُ اللَّهَ دِينَكُمْ وَأَمَانَتَكُمْ وَخَوَاتِيمَ أَعْمَالِكُمْ", repeat: 1, note: "دعاء توديع المسافر لأهله أو وداع المقيم للمسافر" },
+      { id: "t3", category: "travel", categoryLabel: "أدعية السفر", text: "اللَّهُمَّ رَبَّ السَّمَاوَاتِ السَّبْعِ وَمَا أَظْلَلْنَ، وَرَبَّ الْأَرَضِينَ السَّبْعِ وَمَا أَقْلَلْنَ، وَرَبَّ الشَّيَاطِينِ وَمَا أَضْلَلْنَ، وَرَبَّ الرِّيَاحِ وَمَا ذَرَيْنَ، أَسْأَلُكَ خَيْرَ هَذِهِ الْقَرْيَةِ وَخَيْرَ أَهْلِهَا وَخَيْرَ مَا فِيهَا، وَأَعُوذُ بِكَ مِنْ شَرِّهَا وَشَرِّ أَهْلِهَا وَشَرِّ مَا فِيهَا", repeat: 1, note: "يُقال عند دخول قرية أو مدينة أو بلد جديد" },
+      { id: "d4", category: "duas", categoryLabel: "أدعية معروفة", text: "بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ", repeat: 1, note: "دعاء الخروج من المنزل" },
+      { id: "d5", category: "duas", categoryLabel: "أدعية معروفة", text: "بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى رَبِّنَا تَوَكَّلْنَا", repeat: 1, note: "دعاء دخول المنزل" },
+      { id: "d6", category: "duas", categoryLabel: "أدعية معروفة", text: "اللَّهُمَّ رَحْمَتَكَ أَرْجُو فَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ، وَأَصْلِحْ لِي شَأْنِي كُلَّهُ، لَا إِلَهَ إِلَّا أَنْتَ", repeat: 3, note: "دعاء الكرب وتيسير الأمور" },
+      { id: "d7", category: "duas", categoryLabel: "أدعية معروفة", text: "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ", repeat: 3, note: "من الأدعية المأثورة عند الشدة والهم" }
     ];
 
-    // -------------------- 3. INDEXEDDB OFFLINE STORAGE MANAGER --------------------
     const DB_NAME = 'NoorQuranOfflineDB';
     const DB_VERSION = 2;
     let dbInstance = null;
@@ -1100,7 +930,6 @@
       });
     }
 
-    // -------------------- 4. GLOBAL STATE & UTILITIES --------------------
     const initialSavedReciter = localStorage.getItem('noor_reciter') || 'ar.alafasy';
     const state = {
       surahs: [],
@@ -1112,17 +941,15 @@
       quranFontSize: 28,
       isOfflineSimulated: false,
       audioObjectUrl: null,
+      adhanObjectUrl: null,
       playbackRate: 1,
-      // Tasbih State
       sessionTasbih: 0,
       lifetimeTasbih: parseInt(localStorage.getItem('noor_lifetime_tasbih') || '0', 10),
       tasbihTarget: 100,
       tasbihSound: true,
-      // Adhkar State
       adhkarCategory: 'all',
       adhkarSearch: '',
       adhkarCounts: JSON.parse(localStorage.getItem('noor_adhkar_counts') || '{}'),
-      // Prayer & Adhan State
       prayerTimings: null,
       prayerTimerInterval: null,
       triggeredAlerts: new Set(JSON.parse(sessionStorage.getItem('noor_triggered_alerts') || '[]')),
@@ -1185,25 +1012,17 @@
       simLabel.textContent = state.isOfflineSimulated ? "إلغاء الأوفلاين" : "وضع الأوفلاين";
     }
 
-    // -------------------- 5. MULTI-SOURCE AUDIO RESOLVER --------------------
     function resolveAudioUrlCandidates(reciterId, surahNumber) {
       const num = Number(surahNumber);
       const s3 = pad3(num);
       const info = RECITER_INFO[reciterId];
       const candidates = [];
-
       if (!info) return candidates;
-
-      if (info.mp3QuranServer) {
-        candidates.push(`${info.mp3QuranServer}${s3}.mp3`);
-      }
-      if (info.alquranEdition) {
-        candidates.push(`https://cdn.islamic.network/quran/audio-surah/128/${info.alquranEdition}/${num}.mp3`);
-      }
+      if (info.mp3QuranServer) candidates.push(`${info.mp3QuranServer}${s3}.mp3`);
+      if (info.alquranEdition) candidates.push(`https://cdn.islamic.network/quran/audio-surah/128/${info.alquranEdition}/${num}.mp3`);
       return candidates;
     }
 
-    // -------------------- 6. TAB 1: QURAN READER & OFFLINE AUDIO --------------------
     async function loadSurahMetadata() {
       const cachedMeta = localStorage.getItem('noor_surahs_meta');
       state.surahs = cachedMeta ? JSON.parse(cachedMeta) : FALLBACK_SURAHS;
@@ -1216,9 +1035,7 @@
             state.surahs = data.data;
             localStorage.setItem('noor_surahs_meta', JSON.stringify(data.data));
           }
-        } catch (err) {
-          console.warn('Using cached/fallback surah metadata:', err);
-        }
+        } catch (err) {}
       }
 
       await refreshDownloadedSet();
@@ -1248,7 +1065,6 @@
           <div class="col-span-full bg-white dark:bg-slate-900 rounded-2xl p-8 text-center border border-stone-200 dark:border-slate-800">
             <i class="fa-solid fa-folder-open text-3xl text-slate-300 mb-2"></i>
             <p class="text-sm font-bold text-slate-600 dark:text-slate-300">لا توجد سور مطابقة للبحث أو الفلتر الحالي</p>
-            <p class="text-xs text-slate-400 mt-1">يمكنك تنزيل أي سورة بالضغط على زر "تنزيل" للاستماع إليها بدون إنترنت</p>
           </div>
         `;
         return;
@@ -1295,9 +1111,7 @@
     async function fetchSurahVerses(surahNumber) {
       const num = Number(surahNumber);
       const offlineAyahs = await getSurahTextOffline(num);
-      if (offlineAyahs && offlineAyahs.length > 0) {
-        return offlineAyahs;
-      }
+      if (offlineAyahs && offlineAyahs.length > 0) return offlineAyahs;
 
       if (isAppOnline()) {
         try {
@@ -1308,15 +1122,10 @@
             await saveSurahTextOffline(num, verses);
             return verses;
           }
-        } catch (err) {
-          console.warn('API verse fetch failed:', err);
-        }
+        } catch (err) {}
       }
 
-      if (EMBEDDED_TEXTS[num]) {
-        return EMBEDDED_TEXTS[num];
-      }
-      return null;
+      return EMBEDDED_TEXTS[num] || null;
     }
 
     async function openSurahReader(surahNumber) {
@@ -1332,8 +1141,7 @@
       const typeAr = surah.revelationType === 'Meccan' ? 'مكية' : 'مدنية';
       document.getElementById('reader-surah-meta').textContent = `${typeAr} • ${surah.numberOfAyahs} آيات`;
 
-      const bismillah = document.getElementById('bismillah-banner');
-      bismillah.style.display = (Number(surah.number) === 9) ? 'none' : 'block';
+      document.getElementById('bismillah-banner').style.display = (Number(surah.number) === 9) ? 'none' : 'block';
 
       const versesContainer = document.getElementById('verses-container');
       versesContainer.style.fontSize = `${state.quranFontSize}px`;
@@ -1341,12 +1149,7 @@
 
       const verses = await fetchSurahVerses(surah.number);
       if (!verses || verses.length === 0) {
-        versesContainer.innerHTML = `
-          <div class="text-center font-sans py-8 space-y-2">
-            <p class="text-sm font-bold text-rose-600 dark:text-rose-400">تعذر تحميل نص السورة لعدم توفر اتصال بالإنترنت أو عدم حفظها مسبقاً.</p>
-            <p class="text-xs text-slate-500">جرّب تفعيل الاتصال أو فتح السور المحفوظة أوفلاين (مثل الفاتحة أو الإخلاص أو الفلق أو الناس).</p>
-          </div>
-        `;
+        versesContainer.innerHTML = `<div class="text-center font-sans py-8 text-sm font-bold text-rose-600 dark:text-rose-400">تعذر تحميل نص السورة لعدم توفر اتصال بالإنترنت أو عدم حفظها مسبقاً.</div>`;
         return;
       }
 
@@ -1376,38 +1179,32 @@
           showAudioPlayerBar(surah.name, `${reciterName} • محفوظ أوفلاين`);
           showToast(`تم تشغيل ${surah.name} من التخزين المحلي`, 'success');
           return;
-        } catch (e) {
-          console.warn('Offline audio playback error:', e);
-        }
+        } catch (e) {}
       }
 
       if (!isAppOnline()) {
-        showToast('السورة غير محفوظة صوتياً في وضع الأوفلاين، ويمكنك قراءة النص المحفوظ أو تشغيل السور المحفوظة.', 'warning');
+        showToast('السورة غير محفوظة صوتياً في وضع الأوفلاين.', 'warning');
         return;
       }
 
       const candidates = resolveAudioUrlCandidates(reciterId, num);
-      for (let i = 0; i < candidates.length; i++) {
-        const url = candidates[i];
+      for (const url of candidates) {
         try {
           audioEl.src = url;
           audioEl.playbackRate = state.playbackRate;
           await audioEl.play();
           showAudioPlayerBar(surah.name, reciterName);
           return;
-        } catch (err) {
-          console.warn('Audio candidate failed:', url, err);
-        }
+        } catch (err) {}
       }
 
-      showToast(`تعذر تشغيل ${surah.name} بصوت ${reciterName} حالياً. تأكد من اتصال الإنترنت أو جرّب قارئاً آخر.`, 'error');
+      showToast(`تعذر تشغيل ${surah.name} بصوت ${reciterName} حالياً.`, 'error');
     }
 
     async function downloadSurahForOffline(surahNumber) {
       const num = Number(surahNumber);
       const surah = state.surahs.find(s => Number(s.number) === num) || { number: num, name: `سورة رقم ${num}` };
       const reciterId = state.reciter;
-      const reciterName = (RECITER_INFO[reciterId] && RECITER_INFO[reciterId].name) || reciterId;
       const btn = document.getElementById(`dl-btn-${num}`);
       if (btn) {
         btn.disabled = true;
@@ -1416,34 +1213,25 @@
 
       try {
         const verses = await fetchSurahVerses(num);
-        if (verses && verses.length > 0) {
-          await saveSurahTextOffline(num, verses);
-        }
+        if (verses && verses.length > 0) await saveSurahTextOffline(num, verses);
 
         if (!isAppOnline()) {
-          showToast('أنت في وضع الأوفلاين؛ تم حفظ نص السورة المتاح ويتطلب تنزيل الصوت اتصالاً بالإنترنت.', 'warning');
+          showToast('أنت في وضع الأوفلاين؛ تم حفظ نص السورة المتاح.', 'warning');
           return;
         }
 
         const candidates = resolveAudioUrlCandidates(reciterId, num);
         let downloadedBlob = null;
-        let lastError = '';
-
         for (const url of candidates) {
           try {
             const resp = await fetch(url, { mode: 'cors' });
-            if (!resp.ok) {
-              lastError = `HTTP ${resp.status}`;
-              continue;
-            }
+            if (!resp.ok) continue;
             const blob = await resp.blob();
             if (blob && blob.size > 1024) {
               downloadedBlob = blob;
               break;
             }
-          } catch (fetchErr) {
-            lastError = fetchErr && fetchErr.message ? fetchErr.message : 'CORS / Network error';
-          }
+          } catch (fetchErr) {}
         }
 
         if (downloadedBlob) {
@@ -1452,7 +1240,7 @@
           renderSurahsList();
           showToast(`تم حفظ ${surah.name} (النص والصوت) للاستماع بدون إنترنت ✓`, 'success');
         } else {
-          showToast(`تم حفظ نص ${surah.name}، وتعذر سحب ملف الصوت كملف محلي (${lastError || 'قيود CORS'})؛ يمكنك الاستماع له مباشرة.`, 'warning');
+          showToast(`تم حفظ نص ${surah.name}، وتعذر سحب ملف الصوت كملف محلي.`, 'warning');
         }
       } finally {
         if (btn) {
@@ -1483,7 +1271,6 @@
       return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
-    // -------------------- 7. TAB 2: SMART RECITATION CHECKER --------------------
     function populateTasmeeSurahSelect() {
       const select = document.getElementById('tasmee-surah-select');
       const currentVal = select.value;
@@ -1502,9 +1289,7 @@
       const toInput = document.getElementById('tasmee-to-ayah');
       fromInput.max = maxAyahs;
       toInput.max = maxAyahs;
-      if (parseInt(toInput.value || '1', 10) > maxAyahs) {
-        toInput.value = Math.min(7, maxAyahs);
-      }
+      if (parseInt(toInput.value || '1', 10) > maxAyahs) toInput.value = Math.min(7, maxAyahs);
       if (parseInt(fromInput.value || '1', 10) < 1) fromInput.value = 1;
       loadTasmeeReferencePreview();
     }
@@ -1516,14 +1301,13 @@
 
       const allVerses = await fetchSurahVerses(surahNum);
       if (!allVerses || allVerses.length === 0) return '';
-      const slice = allVerses.slice(fromAyah - 1, Math.min(toAyah, allVerses.length));
-      return slice.join(' ');
+      return allVerses.slice(fromAyah - 1, Math.min(toAyah, allVerses.length)).join(' ');
     }
 
     async function loadTasmeeReferencePreview() {
       const box = document.getElementById('tasmee-reference-box');
       const refText = await getTasmeeReferenceText();
-      box.textContent = refText || 'تعذر جلب نص الآيات حالياً (تأكد من الاتصال أو افتح السورة أولاً لحفظها أوفلاين).';
+      box.textContent = refText || 'تعذر جلب نص الآيات حالياً.';
     }
 
     let recognitionInstance = null;
@@ -1550,9 +1334,7 @@
         document.getElementById('start-voice-btn').classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
         const status = document.getElementById('speech-status');
         status.classList.remove('hidden');
-        status.textContent = isAppOnline()
-          ? 'جاري الاستماع لقراءتك الآن... اقرأ بصوت واضح.'
-          : 'تنبيه: قد يتطلب التعرف الصوتي الفوري اتصالاً بالإنترنت في بعض الأجهزة؛ يمكنك استخدام التسجيل الصوتي للمراجعة أو الكتابة مباشرة.';
+        status.textContent = 'جاري الاستماع لقراءتك الآن... اقرأ بصوت واضح.';
       };
 
       rec.onresult = (event) => {
@@ -1560,33 +1342,19 @@
         let finalTranscript = '';
         for (let i = event.resultIndex; i < event.results.length; i++) {
           const transcript = event.results[i][0].transcript;
-          if (event.results[i].isFinal) {
-            finalTranscript += transcript + ' ';
-          } else {
-            interim += transcript;
-          }
+          if (event.results[i].isFinal) finalTranscript += transcript + ' ';
+          else interim += transcript;
         }
-        if (finalTranscript.trim()) {
-          baseText = (baseText + ' ' + finalTranscript.trim()).trim();
-        }
+        if (finalTranscript.trim()) baseText = (baseText + ' ' + finalTranscript.trim()).trim();
         document.getElementById('tasmee-user-input').value = (baseText + ' ' + interim).trim();
       };
 
-      rec.onerror = (event) => {
-        console.warn('SpeechRecognition error:', event.error);
+      rec.onerror = () => {
         stopSpeechRecognition();
-        showToast(
-          !isAppOnline()
-            ? 'التعرف الصوتي الفوري غير متاح أوفلاين على هذا الجهاز؛ استخدم "تسجيل صوتي للمراجعة" أو اكتب الآيات للتصحيح.'
-            : `تعذر التعرف الصوتي (${event.error})؛ يمكنك الكتابة يدوياً أو إعادة المحاولة.`,
-          'warning'
-        );
+        showToast('تعذر التعرف الصوتي؛ يمكنك الكتابة يدوياً أو استخدام التسجيل الصوتي.', 'warning');
       };
 
-      rec.onend = () => {
-        stopSpeechRecognition();
-      };
-
+      rec.onend = () => stopSpeechRecognition();
       return rec;
     }
 
@@ -1607,11 +1375,7 @@
       if (!dbInstance) return false;
       return new Promise((resolve) => {
         const tx = dbInstance.transaction(['voice_recitations'], 'readwrite');
-        tx.objectStore('voice_recitations').add({
-          title,
-          blob,
-          createdAt: new Date().toLocaleString('ar-YE')
-        });
+        tx.objectStore('voice_recitations').add({ title, blob, createdAt: new Date().toLocaleString('ar-YE') });
         tx.oncomplete = () => resolve(true);
         tx.onerror = () => resolve(false);
       });
@@ -1699,7 +1463,7 @@
 
       if (!isRecordingOfflineAudio) {
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          showToast('تسجيل الصوت غير مدعوم على هذا الجهاز، يمكنك كتابة التلاوة للتصحيح المباشر.', 'warning');
+          showToast('تسجيل الصوت غير مدعوم على هذا الجهاز.', 'warning');
           return;
         }
         try {
@@ -1730,7 +1494,7 @@
               const audioPlayer = document.getElementById('recorded-recitation-audio');
               audioPlayer.src = url;
               document.getElementById('recorded-recitation-box').classList.remove('hidden');
-              showToast('التسجيل جاهز للاستماع المؤقت ولن يُحفظ في السجل.', 'success');
+              showToast('التسجيل جاهز للاستماع المؤقت.', 'success');
             }
           };
           mediaRecorderInstance.start();
@@ -1738,7 +1502,6 @@
           icon.className = 'fa-solid fa-stop';
           label.textContent = 'إيقاف التسجيل الصوتي';
           btn.classList.add('recording-pulse');
-          showToast('بدأ التسجيل الصوتي بدون إنترنت...', 'info');
         } catch (err) {
           showToast('يرجى السماح بصلاحية الميكروفون لتسجيل تلاوتك.', 'error');
         }
@@ -1789,7 +1552,7 @@
             rIdx++;
             uIdx++;
           } else if (rIdx + 1 < refWords.length && stripArabicDiacritics(refWords[rIdx + 1]) === normUser) {
-            chips.push(`<span class="px-2 py-0.5 rounded-lg bg-amber-100 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200 border border-dashed border-amber-500 font-bold" title="كلمة منسية">${refWord} (ناقصة)</span>`);
+            chips.push(`<span class="px-2 py-0.5 rounded-lg bg-amber-100 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200 border border-dashed border-amber-500 font-bold">${refWord} (ناقصة)</span>`);
             mistakes.push(`كلمة منسية قبل «${refWords[rIdx + 1]}»: الصواب «<strong>${refWord}</strong>».`);
             rIdx++;
           } else {
@@ -1811,25 +1574,19 @@
 
       document.getElementById('tasmee-score-badge').textContent = `${score}%`;
       document.getElementById('tasmee-feedback-msg').textContent =
-        score >= 90
-          ? 'ما شاء الله، إتقان ممتاز جداً للتلاوة!'
-          : score >= 70
-            ? 'تلاوة جيدة، راجع الكلمات المحددة لإتمام الإتقان.'
+        score >= 90 ? 'ما شاء الله، إتقان ممتاز جداً للتلاوة!'
+          : score >= 70 ? 'تلاوة جيدة، راجع الكلمات المحددة لإتمام الإتقان.'
             : 'يحتاج الحفظ إلى مراجعة إضافية؛ راجع الكلمات الناقصة والمصححة أدناه.';
 
       document.getElementById('tasmee-diff-output').innerHTML = chips.join('');
 
       const mistakesBox = document.getElementById('tasmee-mistakes-list');
-      if (mistakes.length === 0) {
-        mistakesBox.innerHTML = `<div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 font-bold">لا توجد أخطاء أو كلمات ناقصة في المقطع المسمّع.</div>`;
-      } else {
-        mistakesBox.innerHTML = mistakes.map(m =>
-          `<div class="p-2.5 rounded-xl bg-rose-50/80 dark:bg-rose-950/30 text-rose-800 dark:text-rose-200 border border-rose-200/70 dark:border-rose-900/50">${m}</div>`
-        ).join('');
-      }
+      mistakesBox.innerHTML = mistakes.length === 0
+        ? `<div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-200 font-bold">لا توجد أخطاء أو كلمات ناقصة في المقطع المسمّع.</div>`
+        : mistakes.map(m => `<div class="p-2.5 rounded-xl bg-rose-50/80 dark:bg-rose-950/30 text-rose-800 dark:text-rose-200 border border-rose-200/70 dark:border-rose-900/50">${m}</div>`).join('');
     }
 
-    // -------------------- 8. TAB 3: PRAYER TIMES & ADHAN ALERT SYSTEM --------------------
+    // -------------------- 8. PRAYER TIMES, MP3 OFFLINE CACHE & ADHAN/IQAMA ALERTS --------------------
     const PRAYER_LABELS = [
       { key: 'Fajr', ar: 'الفجر', icon: 'fa-cloud-sun' },
       { key: 'Sunrise', ar: 'الشروق', icon: 'fa-sun' },
@@ -1838,6 +1595,12 @@
       { key: 'Maghrib', ar: 'المغرب', icon: 'fa-sunset' },
       { key: 'Isha', ar: 'العشاء', icon: 'fa-moon' }
     ];
+
+    const ADHAN_MP3_CACHE_NAME = 'noor_quran_adhan_mp3_v1';
+    const PRAYER_MP3_FILES = {
+      adhan: './adhan.mp3',
+      iqama: './iqama.mp3'
+    };
 
     function parseTimeToTodayDate(timeStr) {
       if (!timeStr) return null;
@@ -1849,34 +1612,84 @@
       return d;
     }
 
-    async function playRealAdhanSound() {
-      stopRealAdhanSound();
-      const adhanEl = document.getElementById('adhan-audio-element');
-      const online = isAppOnline();
-      if (adhanEl && online) {
-        const sources = [
-          './adhan.mp3',
-          'https://www.islamcan.com/audio/adhan/azan1.mp3',
-          'https://www.islamcan.com/audio/adhan/azan2.mp3'
-        ];
-        for (const src of sources) {
+    async function cachePrayerMp3FilesOffline(notifyUser = false) {
+      const statusEl = document.getElementById('mp3-offline-status');
+      if (!('caches' in window)) {
+        if (notifyUser) showToast('التخزين المؤقت للملفات الصوتية غير مدعوم في هذا المتصفح.', 'warning');
+        return false;
+      }
+
+      try {
+        const cache = await caches.open(ADHAN_MP3_CACHE_NAME);
+        let savedCount = 0;
+
+        for (const [key, url] of Object.entries(PRAYER_MP3_FILES)) {
           try {
-            adhanEl.src = src;
-            adhanEl.currentTime = 0;
-            await adhanEl.play();
-            return;
+            const resp = await fetch(url, { cache: 'reload' });
+            if (resp.ok) {
+              await cache.put(url, resp.clone());
+              savedCount++;
+            }
           } catch (e) {
-            console.warn('Adhan source failed:', src, e);
+            console.warn(`Could not cache ${key} (${url}):`, e);
           }
         }
-      } else if (adhanEl) {
-        // Try local ./adhan.mp3 first even when offline if present in repo/cache
+
+        if (statusEl) {
+          statusEl.textContent = savedCount > 0
+            ? `تم حفظ ملفات الصوت (${savedCount} من 2: adhan.mp3 / iqama.mp3) في التخزين المحلي للعمل بدون إنترنت بدل الاحتياطي.`
+            : 'ضع ملفات adhan.mp3 وiqama.mp3 بجانب الصفحة ثم اضغط «حفظ .mp3 أوفلاين» لتخزينها محلياً.';
+        }
+
+        if (notifyUser) {
+          if (savedCount > 0) {
+            showToast(`تم حفظ ${savedCount} ملف صوتي (.mp3) للعمل بدون إنترنت`, 'success');
+          } else {
+            showToast('تعذر العثور على adhan.mp3 أو iqama.mp3 في المجلد؛ تأكد من رفعهما بجانب الصفحة.', 'warning');
+          }
+        }
+        return savedCount > 0;
+      } catch (err) {
+        if (notifyUser) showToast('تعذر حفظ ملفات .mp3 محلياً حالياً.', 'warning');
+        return false;
+      }
+    }
+
+    async function getOfflineFirstPrayerMp3Src(soundType = 'adhan') {
+      const targetUrl = soundType === 'iqama' ? PRAYER_MP3_FILES.iqama : PRAYER_MP3_FILES.adhan;
+      const fallbackUrl = soundType === 'iqama' ? PRAYER_MP3_FILES.adhan : PRAYER_MP3_FILES.iqama;
+
+      if ('caches' in window) {
         try {
-          adhanEl.src = './adhan.mp3';
+          const cache = await caches.open(ADHAN_MP3_CACHE_NAME);
+          const matched = (await cache.match(targetUrl)) || (await cache.match(fallbackUrl));
+          if (matched) {
+            const blob = await matched.blob();
+            if (blob && blob.size > 0) {
+              if (state.adhanObjectUrl) URL.revokeObjectURL(state.adhanObjectUrl);
+              state.adhanObjectUrl = URL.createObjectURL(blob);
+              return state.adhanObjectUrl;
+            }
+          }
+        } catch (e) {}
+      }
+
+      return targetUrl;
+    }
+
+    async function playRealAdhanSound(soundType = 'adhan') {
+      stopRealAdhanSound();
+      const adhanEl = document.getElementById('adhan-audio-element');
+      if (adhanEl) {
+        const src = await getOfflineFirstPrayerMp3Src(soundType);
+        try {
+          adhanEl.src = src;
           adhanEl.currentTime = 0;
           await adhanEl.play();
           return;
-        } catch (e) {}
+        } catch (e) {
+          console.warn('Local/cached MP3 playback failed, using fallback:', e);
+        }
       }
       playSynthesizedAdhanFallback();
     }
@@ -1888,26 +1701,11 @@
         const ctx = new AudioCtx();
         state.adhanAudioCtx = ctx;
 
-        // لحن أذان متكامل بمقام الحجاز مدمج برمجياً ويعمل أوفلاين بدون أي ملف خارجي
         const melody = [
-          // الله أكبر الله أكبر
           { f: 392.00, d: 0.55 }, { f: 440.00, d: 0.45 }, { f: 523.25, d: 0.85 }, { f: 587.33, d: 1.1 },
           { f: 523.25, d: 0.50 }, { f: 440.00, d: 0.50 }, { f: 392.00, d: 1.1 },
-          // الله أكبر الله أكبر
           { f: 392.00, d: 0.55 }, { f: 440.00, d: 0.45 }, { f: 523.25, d: 0.85 }, { f: 587.33, d: 1.1 },
-          { f: 523.25, d: 0.50 }, { f: 440.00, d: 0.50 }, { f: 392.00, d: 1.2 },
-          // أشهد أن لا إله إلا الله
-          { f: 440.00, d: 0.55 }, { f: 523.25, d: 0.65 }, { f: 587.33, d: 0.90 }, { f: 659.25, d: 1.0 },
-          { f: 587.33, d: 0.55 }, { f: 523.25, d: 0.65 }, { f: 440.00, d: 1.1 },
-          // حي على الصلاة
-          { f: 523.25, d: 0.55 }, { f: 587.33, d: 0.65 }, { f: 659.25, d: 0.95 }, { f: 587.33, d: 0.65 },
-          { f: 523.25, d: 1.1 },
-          // حي على الفلاح
-          { f: 523.25, d: 0.55 }, { f: 587.33, d: 0.65 }, { f: 659.25, d: 0.95 }, { f: 587.33, d: 0.65 },
-          { f: 523.25, d: 1.1 },
-          // الله أكبر الله أكبر - لا إله إلا الله
-          { f: 392.00, d: 0.55 }, { f: 523.25, d: 0.75 }, { f: 587.33, d: 1.0 },
-          { f: 523.25, d: 0.55 }, { f: 440.00, d: 0.65 }, { f: 392.00, d: 1.5 }
+          { f: 523.25, d: 0.50 }, { f: 440.00, d: 0.50 }, { f: 392.00, d: 1.2 }
         ];
 
         let offset = 0;
@@ -1940,9 +1738,7 @@
         state.adhanStopTimeout = setTimeout(() => {
           stopRealAdhanSound();
         }, offset * 1000 + 250);
-      } catch (e) {
-        console.warn('Synthesized adhan fallback error:', e);
-      }
+      } catch (e) {}
     }
 
     function stopRealAdhanSound() {
@@ -1963,11 +1759,11 @@
       }
     }
 
-    function triggerAdhanAlertUI(title, body) {
+    function triggerAdhanAlertUI(title, body, soundType = 'adhan') {
       document.getElementById('adhan-alert-title').textContent = title;
       document.getElementById('adhan-alert-body').textContent = body;
       document.getElementById('adhan-alert-banner').classList.remove('hidden');
-      playRealAdhanSound();
+      playRealAdhanSound(soundType);
       showToast(`${title}: ${body}`, 'warning');
 
       if ('Notification' in window && Notification.permission === 'granted') {
@@ -2065,30 +1861,38 @@
           }
         });
 
-        const preEnabled = document.getElementById('pre-adhan-enabled').checked;
-        const preMinutes = parseInt(document.getElementById('pre-adhan-minutes').value || '10', 10);
-        const adhanEnabled = document.getElementById('adhan-at-time-enabled').checked;
+        const enabled = document.getElementById('adhan-at-time-enabled').checked;
+        if (!enabled) return;
+
+        const adhanBeforeMin = parseInt(document.getElementById('pre-adhan-minutes').value || '0', 10);
+        const iqamaAfterMin = parseInt(document.getElementById('iqama-after-minutes').value || '15', 10);
+        const preIqamaBeforeMin = parseInt(document.getElementById('pre-iqama-minutes').value || '5', 10);
 
         orderedPrayers.forEach(p => {
           const pDate = parseTimeToTodayDate(state.prayerTimings.timings[p.key]);
           if (!pDate) return;
-          const diffMin = (pDate - now) / 60000;
 
-          if (preEnabled && diffMin > 0 && diffMin <= preMinutes && Math.abs(diffMin - preMinutes) < 0.35) {
-            const alertId = `${todayKey}_pre_${p.key}`;
-            if (!state.triggeredAlerts.has(alertId)) {
-              state.triggeredAlerts.add(alertId);
-              sessionStorage.setItem('noor_triggered_alerts', JSON.stringify([...state.triggeredAlerts]));
-              triggerAdhanAlertUI(`قرب أذان ${p.ar}`, `يتبقى حوالي ${Math.ceil(diffMin)} دقائق على أذان ${p.ar}`);
-            }
-          }
+          const adhanTriggerDate = new Date(pDate.getTime() - adhanBeforeMin * 60000);
+          const iqamaDate = new Date(pDate.getTime() + iqamaAfterMin * 60000);
+          const preIqamaTriggerDate = new Date(iqamaDate.getTime() - preIqamaBeforeMin * 60000);
 
-          if (adhanEnabled && Math.abs((pDate - now) / 1000) <= 25) {
+          const secToAdhanTrigger = (adhanTriggerDate - now) / 1000;
+          if (Math.abs(secToAdhanTrigger) <= 25) {
             const alertId = `${todayKey}_adhan_${p.key}`;
             if (!state.triggeredAlerts.has(alertId)) {
               state.triggeredAlerts.add(alertId);
               sessionStorage.setItem('noor_triggered_alerts', JSON.stringify([...state.triggeredAlerts]));
-              triggerAdhanAlertUI(`حان الآن موعد أذان ${p.ar}`, `الله أكبر • حان وقت صلاة ${p.ar}`);
+              triggerAdhanAlertUI('حان وقت الأذان', `صلاة ${p.ar}`, 'adhan');
+            }
+          }
+
+          const secToPreIqama = (preIqamaTriggerDate - now) / 1000;
+          if (Math.abs(secToPreIqama) <= 25) {
+            const alertId = `${todayKey}_pre_iqama_${p.key}`;
+            if (!state.triggeredAlerts.has(alertId)) {
+              state.triggeredAlerts.add(alertId);
+              sessionStorage.setItem('noor_triggered_alerts', JSON.stringify([...state.triggeredAlerts]));
+              triggerAdhanAlertUI('لقد اقتربت الصلاة', `باقي ${preIqamaBeforeMin} دقائق على إقامة صلاة ${p.ar}`, 'iqama');
             }
           }
         });
@@ -2113,9 +1917,7 @@
       }
 
       if (!isAppOnline()) {
-        if (!cached) {
-          showToast('لا يوجد اتصال بالإنترنت ولا توجد مواقيت محفوظة لهذا الموقع بعد.', 'warning');
-        }
+        if (!cached) showToast('لا يوجد اتصال بالإنترنت ولا توجد مواقيت محفوظة لهذا الموقع بعد.', 'warning');
         return;
       }
 
@@ -2133,12 +1935,10 @@
           renderPrayerTimings(json.data);
         }
       } catch (err) {
-        console.warn('Prayer API failed:', err);
         if (!cached) showToast('تعذر تحديث مواقيت الصلاة حالياً.', 'error');
       }
     }
 
-    // -------------------- 9. TAB 4: ADHKAR & DUAS RENDERING --------------------
     function renderAdhkarList() {
       const container = document.getElementById('adhkar-list-container');
       const q = stripArabicDiacritics(state.adhkarSearch.trim());
@@ -2192,9 +1992,7 @@
       localStorage.setItem('noor_adhkar_counts', JSON.stringify(state.adhkarCounts));
       playTasbihClickSound();
       renderAdhkarList();
-      if (next === target) {
-        showToast('أتممت العدد المطلوب لهذا الذكر، بارك الله فيك', 'success');
-      }
+      if (next === target) showToast('أتممت العدد المطلوب لهذا الذكر، بارك الله فيك', 'success');
     }
 
     function resetAdhkarCount(id) {
@@ -2213,13 +2011,10 @@
       try {
         document.execCommand('copy');
         showToast('تم نسخ الذكر إلى الحافظة', 'success');
-      } catch (e) {
-        showToast('تعذر النسخ المباشر', 'warning');
-      }
+      } catch (e) {}
       helper.remove();
     }
 
-    // -------------------- 10. TAB 5: ELECTRONIC TASBIH --------------------
     const TASBIH_RING_CIRCUMFERENCE = 2 * Math.PI * 98;
 
     function playTasbihClickSound() {
@@ -2257,7 +2052,6 @@
       }
     }
 
-    // -------------------- 11. NAVIGATION, THEME & INITIALIZATION --------------------
     function switchTab(tabId) {
       document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
       const targetSec = document.getElementById(tabId);
@@ -2274,11 +2068,8 @@
         btn.classList.toggle('font-semibold', !active);
       });
 
-      if (tabId === 'tab-tasmee') {
-        loadTasmeeReferencePreview();
-      } else if (tabId === 'tab-adhkar') {
-        renderAdhkarList();
-      }
+      if (tabId === 'tab-tasmee') loadTasmeeReferencePreview();
+      else if (tabId === 'tab-adhkar') renderAdhkarList();
     }
 
     function initTheme() {
@@ -2315,7 +2106,10 @@
         );
       });
 
-      window.addEventListener('online', updateConnectionUI);
+      window.addEventListener('online', () => {
+        updateConnectionUI();
+        cachePrayerMp3FilesOffline(false);
+      });
       window.addEventListener('offline', updateConnectionUI);
 
       const reciterSelect = document.getElementById('reciter-select');
@@ -2422,12 +2216,11 @@
       recognitionInstance = setupSpeechRecognition();
       document.getElementById('start-voice-btn').addEventListener('click', () => {
         if (!recognitionInstance) {
-          showToast('التعرف الصوتي الفوري غير مدعوم في هذا المتصفح؛ يمكنك استخدام التسجيل الصوتي للمراجعة أو الكتابة مباشرة.', 'warning');
+          showToast('التعرف الصوتي الفوري غير مدعوم في هذا المتصفح.', 'warning');
           return;
         }
-        if (isRecognizing) {
-          stopSpeechRecognition();
-        } else {
+        if (isRecognizing) stopSpeechRecognition();
+        else {
           try { recognitionInstance.start(); } catch (e) { stopSpeechRecognition(); }
         }
       });
@@ -2442,9 +2235,7 @@
       });
 
       document.getElementById('select-all-voice-recs').addEventListener('change', (e) => {
-        document.querySelectorAll('.voice-rec-checkbox').forEach(cb => {
-          cb.checked = e.target.checked;
-        });
+        document.querySelectorAll('.voice-rec-checkbox').forEach(cb => { cb.checked = e.target.checked; });
       });
 
       document.getElementById('delete-selected-voice-recs').addEventListener('click', async () => {
@@ -2453,9 +2244,7 @@
           showToast('حدد تسجيلاً واحداً على الأقل للحذف', 'warning');
           return;
         }
-        for (const cb of selected) {
-          await deleteVoiceRecitationById(cb.value);
-        }
+        for (const cb of selected) await deleteVoiceRecitationById(cb.value);
         await renderSavedVoiceRecitations();
         showToast(`تم حذف ${selected.length} من التسجيلات المحددة`, 'info');
       });
@@ -2473,6 +2262,10 @@
 
       document.getElementById('check-recitation-btn').addEventListener('click', checkRecitationMistakes);
 
+      document.getElementById('cache-mp3-offline-btn').addEventListener('click', () => {
+        cachePrayerMp3FilesOffline(true);
+      });
+
       document.getElementById('fetch-prayer-btn').addEventListener('click', () => {
         const country = document.getElementById('prayer-country-select').value;
         const city = document.getElementById('prayer-city-input').value.trim() || 'Ataq';
@@ -2485,12 +2278,8 @@
           return;
         }
         navigator.geolocation.getCurrentPosition(
-          (pos) => {
-            loadPrayerTimes('', '', { lat: pos.coords.latitude, lon: pos.coords.longitude });
-          },
-          () => {
-            showToast('تعذر الوصول للموقع؛ سيتم استخدام الدولة والمدينة المختارة.', 'warning');
-          }
+          (pos) => loadPrayerTimes('', '', { lat: pos.coords.latitude, lon: pos.coords.longitude }),
+          () => showToast('تعذر الوصول للموقع؛ سيتم استخدام الدولة والمدينة المختارة.', 'warning')
         );
       });
 
@@ -2498,7 +2287,14 @@
         if ('Notification' in window && Notification.permission === 'default') {
           Notification.requestPermission().catch(() => {});
         }
-        triggerAdhanAlertUI('اختبار صوت الأذان والتنبيه', 'هذا نموذج لصوت وتنبيه قرب الأذان وحلول وقت الصلاة');
+        triggerAdhanAlertUI('حان وقت الأذان', 'اختبار تشغيل ملف adhan.mp3 المحفوظ محلياً', 'adhan');
+      });
+
+      document.getElementById('test-iqama-alert-btn').addEventListener('click', () => {
+        if ('Notification' in window && Notification.permission === 'default') {
+          Notification.requestPermission().catch(() => {});
+        }
+        triggerAdhanAlertUI('لقد اقتربت الصلاة', 'اختبار تشغيل ملف iqama.mp3 المحفوظ محلياً', 'iqama');
       });
 
       document.getElementById('stop-adhan-sound-btn').addEventListener('click', stopRealAdhanSound);
@@ -2574,6 +2370,9 @@
       await renderSavedVoiceRecitations();
       await loadSurahMetadata();
       await loadPrayerTimes('Ataq', 'Yemen');
+      if (navigator.onLine) {
+        await cachePrayerMp3FilesOffline(false);
+      }
     });
   </script>
 </body>
