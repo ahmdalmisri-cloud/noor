@@ -4,13 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>نور القرآن | المصحف، التسميع الذكي، مواقيت الصلاة، الأذكار والمسبحة</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Amiri Quran for Quranic text and Cairo for Arabic UI -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <script>
@@ -89,10 +86,8 @@
 </head>
 <body class="bg-stone-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
 
-  <!-- Toast Notification Box -->
   <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[92%] max-w-md pointer-events-none"></div>
 
-  <!-- Adhan & Pre-Adhan Alert Banner -->
   <div id="adhan-alert-banner" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-lg bg-emerald-950 text-white border-2 border-amber-400 rounded-2xl p-4 shadow-2xl">
     <div class="flex items-start justify-between gap-3">
       <div class="flex items-center gap-3">
@@ -115,7 +110,6 @@
     </div>
   </div>
 
-  <!-- Top App Header -->
   <header class="islamic-banner text-white shadow-lg sticky top-0 z-30">
     <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between relative z-10">
       <div class="flex items-center gap-3">
@@ -150,7 +144,6 @@
     </div>
   </header>
 
-  <!-- Main Content Container -->
   <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-5 pt-4 pb-36">
 
     <!-- ==================== TAB 1: QURAN & OFFLINE AUDIO ==================== -->
@@ -396,15 +389,15 @@
           <div>
             <h2 class="text-lg font-extrabold text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
               <i class="fa-solid fa-mosque text-amber-500"></i>
-              مواقيت الصلاة والأذان والإقامة (.mp3 بدون إنترنت)
+              مواقيت الصلاة والأذان (azan1.mp3 • أونلاين وأوفلاين)
             </h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">إشعار «حان وقت الأذان» وإشعار «لقد اقتربت الصلاة» مع تشغيل ملفات .mp3 المحفوظة محلياً بعد الفتح الأول</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">إشعار «حان وقت الأذان» بتشغيل ملف الأذان المرفوع وحفظه تلقائياً في الجهاز للعمل بدون إنترنت</p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
             <button id="cache-mp3-offline-btn" type="button" class="px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold shadow-sm flex items-center gap-1.5 transition">
               <i class="fa-solid fa-download"></i>
-              <span>حفظ .mp3 أوفلاين</span>
+              <span>حفظ الأذان أوفلاين</span>
             </button>
             <button id="detect-location-btn" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm flex items-center gap-2 transition">
               <i class="fa-solid fa-location-crosshairs"></i>
@@ -458,28 +451,21 @@
           </div>
         </div>
 
-        <!-- Pre-Adhan, Adhan & Iqama Alert Settings -->
         <div class="bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/50 rounded-2xl p-3.5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-extrabold text-emerald-900 dark:text-emerald-200 flex items-center gap-1.5">
               <i class="fa-solid fa-bell text-amber-500"></i>
-              إعدادات الأذان والإقامة والتنبيهات (.mp3):
+              إعدادات الأذان (azan1.mp3):
             </span>
-            <div class="flex items-center gap-1.5">
-              <button id="test-adhan-alert-btn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition flex items-center gap-1.5">
-                <i class="fa-solid fa-volume-high"></i>
-                <span>اختبار الأذان (.mp3)</span>
-              </button>
-              <button id="test-iqama-alert-btn" type="button" class="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition flex items-center gap-1.5">
-                <i class="fa-solid fa-bell-ring"></i>
-                <span>اختبار الإقامة (.mp3)</span>
-              </button>
-            </div>
+            <button id="test-adhan-alert-btn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-volume-high"></i>
+              <span>اختبار الأذان</span>
+            </button>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-stone-200 dark:border-slate-800">
-              <label for="pre-adhan-minutes" class="font-bold">تنبيه الأذان قبل الوقت:</label>
+              <label for="pre-adhan-minutes" class="font-bold">تنبيه الأذان:</label>
               <select id="pre-adhan-minutes" class="bg-stone-100 dark:bg-slate-800 rounded-lg px-2 py-1 font-bold">
                 <option value="0" selected>في الوقت (0 د)</option>
                 <option value="5">قبل 5 دقائق</option>
@@ -488,37 +474,17 @@
               </select>
             </div>
 
-            <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-stone-200 dark:border-slate-800">
-              <label for="iqama-after-minutes" class="font-bold">مدة الإقامة بعد الأذان:</label>
-              <select id="iqama-after-minutes" class="bg-stone-100 dark:bg-slate-800 rounded-lg px-2 py-1 font-bold">
-                <option value="10">10 دقائق</option>
-                <option value="15" selected>15 دقيقة</option>
-                <option value="20">20 دقيقة</option>
-                <option value="25">25 دقيقة</option>
-              </select>
-            </div>
-
-            <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-stone-200 dark:border-slate-800">
-              <label for="pre-iqama-minutes" class="font-bold">تنبيه قبل الإقامة:</label>
-              <select id="pre-iqama-minutes" class="bg-stone-100 dark:bg-slate-800 rounded-lg px-2 py-1 font-bold">
-                <option value="3">3 دقائق</option>
-                <option value="5" selected>5 دقائق</option>
-                <option value="10">10 دقائق</option>
-              </select>
-            </div>
-
             <label class="flex items-center justify-between bg-white dark:bg-slate-900 px-3 py-2.5 rounded-xl border border-stone-200 dark:border-slate-800 cursor-pointer">
-              <span class="font-bold">تفعيل الأذان والإقامة</span>
+              <span class="font-bold">تفعيل تنبيه وصوت الأذان</span>
               <input id="adhan-at-time-enabled" type="checkbox" checked class="w-4 h-4 accent-emerald-600" />
             </label>
           </div>
           <p id="mp3-offline-status" class="text-[11px] text-slate-600 dark:text-slate-400">
-            يُحفظ ملفا <strong>adhan.mp3</strong> و<strong>iqama.mp3</strong> من نفس مجلد الصفحة في التخزين المحلي عند أول فتح بالإنترنت ليعمل الصوت بدون إنترنت بدل الاحتياطي.
+            يُحمّل ملف <strong>azan1.mp3</strong> من نفس مجلد الصفحة ويُخزَّن في ذاكرة الجهاز ليعمل مع الإنترنت وبدونه بدون صوت احتياطي.
           </p>
         </div>
       </div>
 
-      <!-- Current Location Banner & Next Prayer Countdown -->
       <div class="islamic-banner rounded-2xl p-5 text-white shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="relative z-10 text-center sm:text-right">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-bold mb-2">
@@ -646,7 +612,6 @@
       </div>
     </section>
 
-    <!-- Developer Rights & Telegram Channel Footer Card -->
     <footer class="mt-8 bg-white dark:bg-slate-900 rounded-2xl p-4 border border-stone-200/80 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-right">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-full bg-sky-500/10 text-sky-500 flex items-center justify-center text-xl">
@@ -665,7 +630,6 @@
 
   </main>
 
-  <!-- Floating Mini Audio Player -->
   <div id="audio-player-bar" class="hidden fixed bottom-16 left-0 right-0 z-30 px-3 pb-2 pointer-events-none">
     <div class="max-w-4xl mx-auto bg-emerald-950/95 backdrop-blur-md text-white rounded-2xl p-3 shadow-2xl border border-emerald-700/60 pointer-events-auto">
       <div class="flex items-center justify-between gap-3">
@@ -698,7 +662,6 @@
     </div>
   </div>
 
-  <!-- Bottom 5-Item Navigation Bar -->
   <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-stone-200 dark:border-slate-800 shadow-lg">
     <div class="max-w-4xl mx-auto grid grid-cols-5 h-16">
       <button data-tab="tab-quran" type="button" class="nav-tab-btn active flex flex-col items-center justify-center gap-1 text-emerald-700 dark:text-emerald-400 font-extrabold transition">
@@ -728,18 +691,10 @@
     </div>
   </nav>
 
-  <!-- Hidden HTML5 Audio Elements -->
   <audio id="quran-audio-element" preload="none"></audio>
   <audio id="adhan-audio-element" preload="auto"></audio>
 
   <script>
-    /**
-     * =========================================================================
-     * نور القرآن — تطبيق القرآن، التسميع، الصلاة، الأذكار والمسبحة
-     * حقوق التطوير: قناة تيليجرام https://t.me/Salafism4
-     * =========================================================================
-     */
-
     const FALLBACK_SURAHS = [
       { number: 1, name: "سُورَةُ ٱلْفَاتِحَةِ", englishName: "Al-Faatiha", revelationType: "Meccan", numberOfAyahs: 7 },
       { number: 2, name: "سُورَةُ البَقَرَةِ", englishName: "Al-Baqara", revelationType: "Medinan", numberOfAyahs: 286 },
@@ -952,9 +907,7 @@
       adhkarCounts: JSON.parse(localStorage.getItem('noor_adhkar_counts') || '{}'),
       prayerTimings: null,
       prayerTimerInterval: null,
-      triggeredAlerts: new Set(JSON.parse(sessionStorage.getItem('noor_triggered_alerts') || '[]')),
-      adhanAudioCtx: null,
-      adhanStopTimeout: null
+      triggeredAlerts: new Set(JSON.parse(sessionStorage.getItem('noor_triggered_alerts') || '[]'))
     };
 
     function isAppOnline() {
@@ -1586,7 +1539,7 @@
         : mistakes.map(m => `<div class="p-2.5 rounded-xl bg-rose-50/80 dark:bg-rose-950/30 text-rose-800 dark:text-rose-200 border border-rose-200/70 dark:border-rose-900/50">${m}</div>`).join('');
     }
 
-    // -------------------- 8. PRAYER TIMES, MP3 OFFLINE CACHE & ADHAN/IQAMA ALERTS --------------------
+    // -------------------- 8. PRAYER TIMES & ADHAN (azan1.mp3 ONLY, NO FALLBACK TONE) --------------------
     const PRAYER_LABELS = [
       { key: 'Fajr', ar: 'الفجر', icon: 'fa-cloud-sun' },
       { key: 'Sunrise', ar: 'الشروق', icon: 'fa-sun' },
@@ -1597,10 +1550,7 @@
     ];
 
     const ADHAN_MP3_CACHE_NAME = 'noor_quran_adhan_mp3_v1';
-    const PRAYER_MP3_FILES = {
-      adhan: './adhan.mp3',
-      iqama: './iqama.mp3'
-    };
+    const ADHAN_MP3_CANDIDATES = ['./azan1.mp3', './adhan.mp3'];
 
     function parseTimeToTodayDate(timeStr) {
       if (!timeStr) return null;
@@ -1612,7 +1562,7 @@
       return d;
     }
 
-    async function cachePrayerMp3FilesOffline(notifyUser = false) {
+    async function cacheAdhanMp3Offline(notifyUser = false) {
       const statusEl = document.getElementById('mp3-offline-status');
       if (!('caches' in window)) {
         if (notifyUser) showToast('التخزين المؤقت للملفات الصوتية غير مدعوم في هذا المتصفح.', 'warning');
@@ -1621,124 +1571,87 @@
 
       try {
         const cache = await caches.open(ADHAN_MP3_CACHE_NAME);
-        let savedCount = 0;
-
-        for (const [key, url] of Object.entries(PRAYER_MP3_FILES)) {
+        for (const url of ADHAN_MP3_CANDIDATES) {
           try {
             const resp = await fetch(url, { cache: 'reload' });
             if (resp.ok) {
               await cache.put(url, resp.clone());
-              savedCount++;
+              if (statusEl) {
+                statusEl.textContent = `تم حفظ ملف الأذان (${url.replace('./', '')}) في التخزين المحلي للعمل بدون إنترنت.`;
+              }
+              if (notifyUser) showToast('تم حفظ ملف الأذان للعمل بدون إنترنت ✓', 'success');
+              return true;
             }
-          } catch (e) {
-            console.warn(`Could not cache ${key} (${url}):`, e);
-          }
-        }
-
-        if (statusEl) {
-          statusEl.textContent = savedCount > 0
-            ? `تم حفظ ملفات الصوت (${savedCount} من 2: adhan.mp3 / iqama.mp3) في التخزين المحلي للعمل بدون إنترنت بدل الاحتياطي.`
-            : 'ضع ملفات adhan.mp3 وiqama.mp3 بجانب الصفحة ثم اضغط «حفظ .mp3 أوفلاين» لتخزينها محلياً.';
+          } catch (e) {}
         }
 
         if (notifyUser) {
-          if (savedCount > 0) {
-            showToast(`تم حفظ ${savedCount} ملف صوتي (.mp3) للعمل بدون إنترنت`, 'success');
-          } else {
-            showToast('تعذر العثور على adhan.mp3 أو iqama.mp3 في المجلد؛ تأكد من رفعهما بجانب الصفحة.', 'warning');
-          }
+          showToast('لم يتم العثور على ملف azan1.mp3 بجانب الصفحة على الاستضافة.', 'warning');
         }
-        return savedCount > 0;
+        return false;
       } catch (err) {
-        if (notifyUser) showToast('تعذر حفظ ملفات .mp3 محلياً حالياً.', 'warning');
+        if (notifyUser) showToast('تعذر حفظ ملف الأذان محلياً حالياً.', 'warning');
         return false;
       }
     }
 
-    async function getOfflineFirstPrayerMp3Src(soundType = 'adhan') {
-      const targetUrl = soundType === 'iqama' ? PRAYER_MP3_FILES.iqama : PRAYER_MP3_FILES.adhan;
-      const fallbackUrl = soundType === 'iqama' ? PRAYER_MP3_FILES.adhan : PRAYER_MP3_FILES.iqama;
-
+    async function getOfflineFirstAdhanSrc() {
       if ('caches' in window) {
         try {
           const cache = await caches.open(ADHAN_MP3_CACHE_NAME);
-          const matched = (await cache.match(targetUrl)) || (await cache.match(fallbackUrl));
-          if (matched) {
-            const blob = await matched.blob();
-            if (blob && blob.size > 0) {
-              if (state.adhanObjectUrl) URL.revokeObjectURL(state.adhanObjectUrl);
-              state.adhanObjectUrl = URL.createObjectURL(blob);
-              return state.adhanObjectUrl;
+          for (const url of ADHAN_MP3_CANDIDATES) {
+            const matched = await cache.match(url);
+            if (matched) {
+              const blob = await matched.blob();
+              if (blob && blob.size > 1024) {
+                if (state.adhanObjectUrl) URL.revokeObjectURL(state.adhanObjectUrl);
+                state.adhanObjectUrl = URL.createObjectURL(blob);
+                return state.adhanObjectUrl;
+              }
             }
           }
         } catch (e) {}
       }
 
-      return targetUrl;
-    }
-
-    async function playRealAdhanSound(soundType = 'adhan') {
-      stopRealAdhanSound();
-      const adhanEl = document.getElementById('adhan-audio-element');
-      if (adhanEl) {
-        const src = await getOfflineFirstPrayerMp3Src(soundType);
-        try {
-          adhanEl.src = src;
-          adhanEl.currentTime = 0;
-          await adhanEl.play();
-          return;
-        } catch (e) {
-          console.warn('Local/cached MP3 playback failed, using fallback:', e);
+      if (isAppOnline()) {
+        for (const url of ADHAN_MP3_CANDIDATES) {
+          try {
+            const resp = await fetch(url, { cache: 'no-store' });
+            if (resp.ok) {
+              const blob = await resp.blob();
+              if (blob && blob.size > 1024) {
+                if ('caches' in window) {
+                  const cache = await caches.open(ADHAN_MP3_CACHE_NAME);
+                  await cache.put(url, new Response(blob, { headers: { 'Content-Type': 'audio/mpeg' } }));
+                }
+                if (state.adhanObjectUrl) URL.revokeObjectURL(state.adhanObjectUrl);
+                state.adhanObjectUrl = URL.createObjectURL(blob);
+                return state.adhanObjectUrl;
+              }
+            }
+          } catch (e) {}
         }
       }
-      playSynthesizedAdhanFallback();
+
+      return null;
     }
 
-    function playSynthesizedAdhanFallback() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        state.adhanAudioCtx = ctx;
+    async function playRealAdhanSound() {
+      stopRealAdhanSound();
+      const adhanEl = document.getElementById('adhan-audio-element');
+      const validMp3Src = await getOfflineFirstAdhanSrc();
 
-        const melody = [
-          { f: 392.00, d: 0.55 }, { f: 440.00, d: 0.45 }, { f: 523.25, d: 0.85 }, { f: 587.33, d: 1.1 },
-          { f: 523.25, d: 0.50 }, { f: 440.00, d: 0.50 }, { f: 392.00, d: 1.1 },
-          { f: 392.00, d: 0.55 }, { f: 440.00, d: 0.45 }, { f: 523.25, d: 0.85 }, { f: 587.33, d: 1.1 },
-          { f: 523.25, d: 0.50 }, { f: 440.00, d: 0.50 }, { f: 392.00, d: 1.2 }
-        ];
+      if (adhanEl && validMp3Src) {
+        try {
+          adhanEl.src = validMp3Src;
+          adhanEl.currentTime = 0;
+          await adhanEl.play();
+          return true;
+        } catch (e) {}
+      }
 
-        let offset = 0;
-        melody.forEach((p) => {
-          const osc1 = ctx.createOscillator();
-          const osc2 = ctx.createOscillator();
-          const gain = ctx.createGain();
-
-          osc1.type = 'triangle';
-          osc2.type = 'sine';
-          osc1.frequency.setValueAtTime(p.f, ctx.currentTime + offset);
-          osc2.frequency.setValueAtTime(p.f * 0.5, ctx.currentTime + offset);
-
-          gain.gain.setValueAtTime(0.001, ctx.currentTime + offset);
-          gain.gain.exponentialRampToValueAtTime(0.24, ctx.currentTime + offset + 0.08);
-          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + offset + p.d);
-
-          osc1.connect(gain);
-          osc2.connect(gain);
-          gain.connect(ctx.destination);
-
-          osc1.start(ctx.currentTime + offset);
-          osc2.start(ctx.currentTime + offset);
-          osc1.stop(ctx.currentTime + offset + p.d + 0.05);
-          osc2.stop(ctx.currentTime + offset + p.d + 0.05);
-
-          offset += p.d + 0.12;
-        });
-
-        state.adhanStopTimeout = setTimeout(() => {
-          stopRealAdhanSound();
-        }, offset * 1000 + 250);
-      } catch (e) {}
+      showToast('ملف azan1.mp3 غير متوفر أو لم يُخزَّن بعد؛ تأكد من رفعه بجانب الصفحة.', 'warning');
+      return false;
     }
 
     function stopRealAdhanSound() {
@@ -1749,21 +1662,13 @@
           adhanEl.currentTime = 0;
         } catch (e) {}
       }
-      if (state.adhanStopTimeout) {
-        clearTimeout(state.adhanStopTimeout);
-        state.adhanStopTimeout = null;
-      }
-      if (state.adhanAudioCtx) {
-        try { state.adhanAudioCtx.close(); } catch (e) {}
-        state.adhanAudioCtx = null;
-      }
     }
 
-    function triggerAdhanAlertUI(title, body, soundType = 'adhan') {
+    function triggerAdhanAlertUI(title, body) {
       document.getElementById('adhan-alert-title').textContent = title;
       document.getElementById('adhan-alert-body').textContent = body;
       document.getElementById('adhan-alert-banner').classList.remove('hidden');
-      playRealAdhanSound(soundType);
+      playRealAdhanSound();
       showToast(`${title}: ${body}`, 'warning');
 
       if ('Notification' in window && Notification.permission === 'granted') {
@@ -1865,34 +1770,19 @@
         if (!enabled) return;
 
         const adhanBeforeMin = parseInt(document.getElementById('pre-adhan-minutes').value || '0', 10);
-        const iqamaAfterMin = parseInt(document.getElementById('iqama-after-minutes').value || '15', 10);
-        const preIqamaBeforeMin = parseInt(document.getElementById('pre-iqama-minutes').value || '5', 10);
 
         orderedPrayers.forEach(p => {
           const pDate = parseTimeToTodayDate(state.prayerTimings.timings[p.key]);
           if (!pDate) return;
 
           const adhanTriggerDate = new Date(pDate.getTime() - adhanBeforeMin * 60000);
-          const iqamaDate = new Date(pDate.getTime() + iqamaAfterMin * 60000);
-          const preIqamaTriggerDate = new Date(iqamaDate.getTime() - preIqamaBeforeMin * 60000);
-
           const secToAdhanTrigger = (adhanTriggerDate - now) / 1000;
           if (Math.abs(secToAdhanTrigger) <= 25) {
             const alertId = `${todayKey}_adhan_${p.key}`;
             if (!state.triggeredAlerts.has(alertId)) {
               state.triggeredAlerts.add(alertId);
               sessionStorage.setItem('noor_triggered_alerts', JSON.stringify([...state.triggeredAlerts]));
-              triggerAdhanAlertUI('حان وقت الأذان', `صلاة ${p.ar}`, 'adhan');
-            }
-          }
-
-          const secToPreIqama = (preIqamaTriggerDate - now) / 1000;
-          if (Math.abs(secToPreIqama) <= 25) {
-            const alertId = `${todayKey}_pre_iqama_${p.key}`;
-            if (!state.triggeredAlerts.has(alertId)) {
-              state.triggeredAlerts.add(alertId);
-              sessionStorage.setItem('noor_triggered_alerts', JSON.stringify([...state.triggeredAlerts]));
-              triggerAdhanAlertUI('لقد اقتربت الصلاة', `باقي ${preIqamaBeforeMin} دقائق على إقامة صلاة ${p.ar}`, 'iqama');
+              triggerAdhanAlertUI('حان وقت الأذان', `صلاة ${p.ar}`);
             }
           }
         });
@@ -2108,7 +1998,7 @@
 
       window.addEventListener('online', () => {
         updateConnectionUI();
-        cachePrayerMp3FilesOffline(false);
+        cacheAdhanMp3Offline(false);
       });
       window.addEventListener('offline', updateConnectionUI);
 
@@ -2263,7 +2153,7 @@
       document.getElementById('check-recitation-btn').addEventListener('click', checkRecitationMistakes);
 
       document.getElementById('cache-mp3-offline-btn').addEventListener('click', () => {
-        cachePrayerMp3FilesOffline(true);
+        cacheAdhanMp3Offline(true);
       });
 
       document.getElementById('fetch-prayer-btn').addEventListener('click', () => {
@@ -2287,14 +2177,7 @@
         if ('Notification' in window && Notification.permission === 'default') {
           Notification.requestPermission().catch(() => {});
         }
-        triggerAdhanAlertUI('حان وقت الأذان', 'اختبار تشغيل ملف adhan.mp3 المحفوظ محلياً', 'adhan');
-      });
-
-      document.getElementById('test-iqama-alert-btn').addEventListener('click', () => {
-        if ('Notification' in window && Notification.permission === 'default') {
-          Notification.requestPermission().catch(() => {});
-        }
-        triggerAdhanAlertUI('لقد اقتربت الصلاة', 'اختبار تشغيل ملف iqama.mp3 المحفوظ محلياً', 'iqama');
+        triggerAdhanAlertUI('حان وقت الأذان', 'اختبار تشغيل ملف الأذان');
       });
 
       document.getElementById('stop-adhan-sound-btn').addEventListener('click', stopRealAdhanSound);
@@ -2371,7 +2254,7 @@
       await loadSurahMetadata();
       await loadPrayerTimes('Ataq', 'Yemen');
       if (navigator.onLine) {
-        await cachePrayerMp3FilesOffline(false);
+        await cacheAdhanMp3Offline(false);
       }
     });
   </script>
