@@ -391,7 +391,7 @@
               <i class="fa-solid fa-mosque text-amber-500"></i>
               مواقيت الصلاة والأذان (azan1.mp3 • أونلاين وأوفلاين)
             </h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">إشعار «حان وقت الأذان» بتشغيل ملف الأذان المرفوع وحفظه تلقائياً في الجهاز للعمل بدون إنترنت</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">تنبيه قبل الأذان بوقت محدد وعند دخول وقت الأذان مع حفظ الإعدادات تلقائياً</p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
@@ -455,30 +455,45 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-extrabold text-emerald-900 dark:text-emerald-200 flex items-center gap-1.5">
               <i class="fa-solid fa-bell text-amber-500"></i>
-              إعدادات الأذان (azan1.mp3):
+              إعدادات المؤقت والأذان (azan1.mp3):
             </span>
-            <button id="test-adhan-alert-btn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition flex items-center gap-1.5">
-              <i class="fa-solid fa-volume-high"></i>
-              <span>اختبار الأذان</span>
-            </button>
+            <div class="flex items-center gap-2">
+              <button id="save-adhan-settings-btn" type="button" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold transition flex items-center gap-1.5">
+                <i class="fa-solid fa-floppy-disk"></i>
+                <span>حفظ المؤقت</span>
+              </button>
+              <button id="test-adhan-alert-btn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition flex items-center gap-1.5">
+                <i class="fa-solid fa-volume-high"></i>
+                <span>اختبار الأذان</span>
+              </button>
+            </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-stone-200 dark:border-slate-800">
-              <label for="pre-adhan-minutes" class="font-bold">تنبيه الأذان:</label>
-              <select id="pre-adhan-minutes" class="bg-stone-100 dark:bg-slate-800 rounded-lg px-2 py-1 font-bold">
-                <option value="0" selected>في الوقت (0 د)</option>
+            <div class="flex items-center justify-between bg-white dark:bg-slate-900 px-3 py-2.5 rounded-xl border border-stone-200 dark:border-slate-800">
+              <label for="pre-adhan-minutes" class="font-bold">تنبيه قبل الأذان:</label>
+              <select id="pre-adhan-minutes" class="bg-stone-100 dark:bg-slate-800 rounded-lg px-2.5 py-1 font-bold">
+                <option value="0">بدون تنبيه مسبق (0 د)</option>
+                <option value="1">قبل دقيقة واحدة (1 د)</option>
+                <option value="3">قبل 3 دقائق</option>
                 <option value="5">قبل 5 دقائق</option>
                 <option value="10">قبل 10 دقائق</option>
                 <option value="15">قبل 15 دقيقة</option>
+                <option value="20">قبل 20 دقيقة</option>
+                <option value="30">قبل 30 دقيقة</option>
               </select>
             </div>
 
             <label class="flex items-center justify-between bg-white dark:bg-slate-900 px-3 py-2.5 rounded-xl border border-stone-200 dark:border-slate-800 cursor-pointer">
-              <span class="font-bold">تفعيل تنبيه وصوت الأذان</span>
+              <span class="font-bold">تفعيل تنبيه وصوت الأذان عند الدخول</span>
               <input id="adhan-at-time-enabled" type="checkbox" checked class="w-4 h-4 accent-emerald-600" />
             </label>
           </div>
+
+          <div id="adhan-schedule-summary" class="bg-white/90 dark:bg-slate-900/90 border border-emerald-200/70 dark:border-emerald-800/40 rounded-xl px-3 py-2 text-xs font-bold text-emerald-900 dark:text-emerald-200">
+            جاري تجهيز جدولة التنبيهات...
+          </div>
+
           <p id="mp3-offline-status" class="text-[11px] text-slate-600 dark:text-slate-400">
             يُحمّل ملف <strong>azan1.mp3</strong> من نفس مجلد الصفحة ويُخزَّن في ذاكرة الجهاز ليعمل مع الإنترنت وبدونه بدون صوت احتياطي.
           </p>
@@ -886,6 +901,23 @@
     }
 
     const initialSavedReciter = localStorage.getItem('noor_reciter') || 'ar.alafasy';
+    const savedPreAdhanMin = parseInt(localStorage.getItem('noor_pre_adhan_min') || '5', 10);
+    const savedAdhanAtTime = localStorage.getItem('noor_adhan_at_time');
+    const initialAdhanAtTime = savedAdhanAtTime === null ? true : savedAdhanAtTime === 'true';
+
+    function loadPersistedAlerts() {
+      const merged = new Set();
+      try {
+        const localList = JSON.parse(localStorage.getItem('noor_triggered_alerts') || '[]');
+        localList.forEach(x => merged.add(x));
+      } catch (e) {}
+      try {
+        const sessList = JSON.parse(sessionStorage.getItem('noor_triggered_alerts') || '[]');
+        sessList.forEach(x => merged.add(x));
+      } catch (e) {}
+      return merged;
+    }
+
     const state = {
       surahs: [],
       downloadedSet: new Set(),
@@ -907,8 +939,71 @@
       adhkarCounts: JSON.parse(localStorage.getItem('noor_adhkar_counts') || '{}'),
       prayerTimings: null,
       prayerTimerInterval: null,
-      triggeredAlerts: new Set(JSON.parse(sessionStorage.getItem('noor_triggered_alerts') || '[]'))
+      preAdhanMinutes: isNaN(savedPreAdhanMin) ? 5 : savedPreAdhanMin,
+      adhanAtTimeEnabled: initialAdhanAtTime,
+      triggeredAlerts: loadPersistedAlerts()
     };
+
+    function persistTriggeredAlerts() {
+      const todayPrefix = new Date().toISOString().slice(0, 10);
+      const todayOnly = [...state.triggeredAlerts].filter(k => k.startsWith(todayPrefix));
+      state.triggeredAlerts = new Set(todayOnly);
+      try {
+        localStorage.setItem('noor_triggered_alerts', JSON.stringify(todayOnly));
+        sessionStorage.setItem('noor_triggered_alerts', JSON.stringify(todayOnly));
+      } catch (e) {}
+    }
+
+    function saveAdhanTimerSettings(notify = false) {
+      const sel = document.getElementById('pre-adhan-minutes');
+      const cb = document.getElementById('adhan-at-time-enabled');
+      state.preAdhanMinutes = parseInt(sel ? sel.value : '5', 10) || 0;
+      state.adhanAtTimeEnabled = cb ? Boolean(cb.checked) : true;
+
+      localStorage.setItem('noor_pre_adhan_min', String(state.preAdhanMinutes));
+      localStorage.setItem('noor_adhan_at_time', String(state.adhanAtTimeEnabled));
+      updateAdhanScheduleSummary();
+      if (notify) {
+        showToast('تم حفظ إعدادات المؤقت والأذان بنجاح ✓', 'success');
+      }
+    }
+
+    function updateAdhanScheduleSummary() {
+      const summaryEl = document.getElementById('adhan-schedule-summary');
+      if (!summaryEl) return;
+
+      const preText = state.preAdhanMinutes > 0
+        ? `تنبيه قبل الأذان بـ ${state.preAdhanMinutes} دقيقة`
+        : `بدون تنبيه مسبق`;
+      const atTimeText = state.adhanAtTimeEnabled
+        ? `تنبيه وصوت الأذان عند دخول الوقت مفعّل`
+        : `تنبيه وقت الأذان متوقف`;
+
+      let nextInfo = '';
+      if (state.prayerTimings && state.prayerTimings.timings) {
+        const now = new Date();
+        const ordered = [
+          { key: 'Fajr', ar: 'الفجر' },
+          { key: 'Dhuhr', ar: 'الظهر' },
+          { key: 'Asr', ar: 'العصر' },
+          { key: 'Maghrib', ar: 'المغرب' },
+          { key: 'Isha', ar: 'العشاء' }
+        ];
+        for (const p of ordered) {
+          const pDate = parseTimeToTodayDate(state.prayerTimings.timings[p.key]);
+          if (pDate && pDate > now) {
+            const preDate = new Date(pDate.getTime() - state.preAdhanMinutes * 60000);
+            const fmt = (d) => d.toLocaleTimeString('ar-YE', { hour: '2-digit', minute: '2-digit' });
+            nextInfo = state.preAdhanMinutes > 0
+              ? ` | التنبيه القادم لـ (${p.ar}): قبل الوقت عند ${fmt(preDate)} والأذان عند ${fmt(pDate)}`
+              : ` | الأذان القادم لـ (${p.ar}): ${fmt(pDate)}`;
+            break;
+          }
+        }
+      }
+
+      summaryEl.textContent = `الحالة المحفوظة: ${preText} • ${atTimeText}${nextInfo}`;
+    }
 
     function isAppOnline() {
       return navigator.onLine && !state.isOfflineSimulated;
@@ -1664,11 +1759,13 @@
       }
     }
 
-    function triggerAdhanAlertUI(title, body) {
+    function triggerAdhanAlertUI(title, body, shouldPlaySound = true) {
       document.getElementById('adhan-alert-title').textContent = title;
       document.getElementById('adhan-alert-body').textContent = body;
       document.getElementById('adhan-alert-banner').classList.remove('hidden');
-      playRealAdhanSound();
+      if (shouldPlaySound) {
+        playRealAdhanSound();
+      }
       showToast(`${title}: ${body}`, 'warning');
 
       if ('Notification' in window && Notification.permission === 'granted') {
@@ -1708,6 +1805,7 @@
         `;
       }).join('');
 
+      updateAdhanScheduleSummary();
       startPrayerCountdownAndAlerts();
     }
 
@@ -1766,23 +1864,43 @@
           }
         });
 
-        const enabled = document.getElementById('adhan-at-time-enabled').checked;
-        if (!enabled) return;
-
-        const adhanBeforeMin = parseInt(document.getElementById('pre-adhan-minutes').value || '0', 10);
+        const preMin = state.preAdhanMinutes;
+        const atTimeEnabled = state.adhanAtTimeEnabled;
 
         orderedPrayers.forEach(p => {
           const pDate = parseTimeToTodayDate(state.prayerTimings.timings[p.key]);
           if (!pDate) return;
 
-          const adhanTriggerDate = new Date(pDate.getTime() - adhanBeforeMin * 60000);
-          const secToAdhanTrigger = (adhanTriggerDate - now) / 1000;
-          if (Math.abs(secToAdhanTrigger) <= 25) {
-            const alertId = `${todayKey}_adhan_${p.key}`;
-            if (!state.triggeredAlerts.has(alertId)) {
-              state.triggeredAlerts.add(alertId);
-              sessionStorage.setItem('noor_triggered_alerts', JSON.stringify([...state.triggeredAlerts]));
-              triggerAdhanAlertUI('حان وقت الأذان', `صلاة ${p.ar}`);
+          if (preMin > 0) {
+            const preTriggerDate = new Date(pDate.getTime() - preMin * 60000);
+            const secSincePre = (now - preTriggerDate) / 1000;
+            if (secSincePre >= -2 && secSincePre <= 180) {
+              const preAlertId = `${todayKey}_pre_${preMin}_${p.key}`;
+              if (!state.triggeredAlerts.has(preAlertId)) {
+                state.triggeredAlerts.add(preAlertId);
+                persistTriggeredAlerts();
+                triggerAdhanAlertUI(
+                  `تنبيه قبل أذان ${p.ar}`,
+                  `بقي ${preMin} دقائق على موعد أذان ${p.ar}`,
+                  true
+                );
+              }
+            }
+          }
+
+          if (atTimeEnabled) {
+            const secSinceAdhan = (now - pDate) / 1000;
+            if (secSinceAdhan >= -2 && secSinceAdhan <= 180) {
+              const adhanAlertId = `${todayKey}_adhan_${p.key}`;
+              if (!state.triggeredAlerts.has(adhanAlertId)) {
+                state.triggeredAlerts.add(adhanAlertId);
+                persistTriggeredAlerts();
+                triggerAdhanAlertUI(
+                  'حان وقت الأذان',
+                  `حان الآن موعد أذان ${p.ar}`,
+                  true
+                );
+              }
             }
           }
         });
@@ -1796,6 +1914,8 @@
       const cacheKey = coords
         ? `noor_prayer_coords_${coords.lat.toFixed(2)}_${coords.lon.toFixed(2)}`
         : `noor_prayer_${country}_${city}`;
+
+      localStorage.setItem('noor_last_prayer_location', JSON.stringify({ city, country, coords }));
 
       const cached = localStorage.getItem(cacheKey);
       if (cached) {
@@ -2002,6 +2122,15 @@
       });
       window.addEventListener('offline', updateConnectionUI);
 
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && state.prayerTimings) {
+          startPrayerCountdownAndAlerts();
+        }
+      });
+      window.addEventListener('focus', () => {
+        if (state.prayerTimings) startPrayerCountdownAndAlerts();
+      });
+
       const reciterSelect = document.getElementById('reciter-select');
       reciterSelect.value = state.reciter;
       reciterSelect.addEventListener('change', async (e) => {
@@ -2156,6 +2285,20 @@
         cacheAdhanMp3Offline(true);
       });
 
+      const preAdhanSelect = document.getElementById('pre-adhan-minutes');
+      const adhanAtTimeCb = document.getElementById('adhan-at-time-enabled');
+      if (preAdhanSelect) {
+        preAdhanSelect.value = String(state.preAdhanMinutes);
+        preAdhanSelect.addEventListener('change', () => saveAdhanTimerSettings(false));
+      }
+      if (adhanAtTimeCb) {
+        adhanAtTimeCb.checked = state.adhanAtTimeEnabled;
+        adhanAtTimeCb.addEventListener('change', () => saveAdhanTimerSettings(false));
+      }
+      document.getElementById('save-adhan-settings-btn').addEventListener('click', () => {
+        saveAdhanTimerSettings(true);
+      });
+
       document.getElementById('fetch-prayer-btn').addEventListener('click', () => {
         const country = document.getElementById('prayer-country-select').value;
         const city = document.getElementById('prayer-city-input').value.trim() || 'Ataq';
@@ -2177,7 +2320,7 @@
         if ('Notification' in window && Notification.permission === 'default') {
           Notification.requestPermission().catch(() => {});
         }
-        triggerAdhanAlertUI('حان وقت الأذان', 'اختبار تشغيل ملف الأذان');
+        triggerAdhanAlertUI('حان وقت الأذان', 'اختبار تشغيل ملف الأذان', true);
       });
 
       document.getElementById('stop-adhan-sound-btn').addEventListener('click', stopRealAdhanSound);
@@ -2247,12 +2390,27 @@
       initTheme();
       updateConnectionUI();
       wireEvents();
+      updateAdhanScheduleSummary();
       updateTasbihUI();
       renderAdhkarList();
       await initIndexedDB();
       await renderSavedVoiceRecitations();
       await loadSurahMetadata();
-      await loadPrayerTimes('Ataq', 'Yemen');
+
+      let lastLoc = { city: 'Ataq', country: 'Yemen', coords: null };
+      try {
+        const rawLoc = localStorage.getItem('noor_last_prayer_location');
+        if (rawLoc) {
+          const parsedLoc = JSON.parse(rawLoc);
+          if (parsedLoc && (parsedLoc.city || parsedLoc.coords)) {
+            lastLoc = parsedLoc;
+            if (parsedLoc.country) document.getElementById('prayer-country-select').value = parsedLoc.country;
+            if (parsedLoc.city) document.getElementById('prayer-city-input').value = parsedLoc.city;
+          }
+        }
+      } catch (e) {}
+
+      await loadPrayerTimes(lastLoc.city || 'Ataq', lastLoc.country || 'Yemen', lastLoc.coords || null);
       if (navigator.onLine) {
         await cacheAdhanMp3Offline(false);
       }
